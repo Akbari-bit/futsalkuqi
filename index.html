@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><base target="_top">
+<title>Kuttab TV · Futsal Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6b1b25;--md:#4a1018;--dk:#2a080d;--g:#c49a55;--gl:#e9c77b;--iv:#f8f2e6;--ink:#3a2a24;--mut:#7a6a60;--ok:#2e7d4f}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#8a2533 0%,#5a1520 40%,#2a080d 100%) fixed;padding-bottom:60px}
+button{font-family:inherit;cursor:pointer}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fx i{position:absolute;bottom:-5vh;display:block;background:var(--gl);animation:up linear infinite;opacity:0}
+.fx i.st{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.fx i.ci{border-radius:50%}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.4}90%{opacity:.25}100%{transform:translateY(-112vh) rotate(360deg);opacity:0}}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 14px}
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px}
+.brand{display:flex;align-items:center;gap:12px}
+.ktv{white-space:nowrap;background:var(--gl);color:var(--md);font-family:Oswald,sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;padding:4px 12px;border-radius:6px;line-height:1.1}
+.ktv span{color:var(--m)}
+.brand b{display:block;font-family:'Playfair Display',serif;font-size:20px;line-height:1.1}
+.brand small{font-family:Caveat,cursive;font-size:17px;color:var(--gl)}
+.live{display:inline-flex;align-items:center;gap:6px;background:#d32f2f;color:#fff;font:800 12px 'Plus Jakarta Sans';letter-spacing:1px;padding:4px 10px;border-radius:20px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tabs button{flex:none;border:1.5px solid rgba(233,199,123,.4);background:rgba(255,255,255,.06);color:#fff;border-radius:30px;padding:9px 16px;font-weight:700;font-size:14px;min-height:40px}
+.tabs button.on{background:var(--gl);color:var(--md);border-color:var(--gl)}
+/* scoreboard */
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.sb{background:linear-gradient(180deg,#3a0c13,#24070b);border:2px solid rgba(233,199,123,.35);border-radius:18px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+.sb .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(233,199,123,.1);font-size:13px;font-weight:700;color:var(--gl)}
+.sb .mid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:16px 12px 8px}
+.tm{text-align:center}
+.tm svg{width:64px;height:74px;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.tm b{display:block;font-family:'Playfair Display',serif;font-size:17px;line-height:1.15}
+.tm.ph b{color:#bba;font-style:italic;font-weight:700}
+.sc{text-align:center}
+.sc .n{font-family:Oswald,sans-serif;font-weight:700;font-size:58px;line-height:1;letter-spacing:2px;background:#120305;border:2px solid rgba(233,199,123,.4);border-radius:12px;padding:4px 14px;display:inline-block;min-width:130px;text-shadow:0 0 14px rgba(233,199,123,.45)}
+.sc .n.bump{animation:bump .8s ease}
+@keyframes bump{30%{transform:scale(1.25);color:var(--gl)}}
+.sc .pen{font-size:12px;color:var(--gl);margin-top:4px;font-weight:700}
+.clock{margin-top:8px;font-family:Oswald,sans-serif;font-size:22px;font-weight:600;color:var(--gl)}
+.ph2{font-size:12px;font-weight:800;letter-spacing:1px;color:#ecd3c8}
+.scorers{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 10px;font-size:12.5px;color:#ecd3c8}
+.scorers div:last-child{text-align:right}
+.tl{border-top:1px dashed rgba(233,199,123,.3);padding:8px 10px 12px;max-height:230px;overflow:auto}
+.tl h4,.sec h3{font-size:12px;letter-spacing:2px;color:var(--gl);margin:4px 4px 6px}
+.ev{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:8px;font-size:14px;animation:evin .5s ease both}
+.ev.r{flex-direction:row-reverse;text-align:right}
+.ev .mn{flex:none;font-family:Oswald,sans-serif;color:var(--gl);width:34px;text-align:center}
+.ev .ic{flex:none;width:20px;height:20px;display:grid;place-items:center}
+.ev small{display:block;color:#cdb;font-size:12px}
+@keyframes evin{from{opacity:0;transform:translateY(6px)}}
+.kart{width:13px;height:18px;border-radius:2px}
+.kart.y{background:#ffd23f}.kart.rd{background:#e53935}
+.empty{color:#cdb;text-align:center;padding:14px;font-size:13.5px}
+/* sections */
+.sec{background:rgba(255,250,240,.97);color:var(--ink);border-radius:16px;padding:14px;margin-top:14px}
+.sec h3{color:var(--g)}
+.sec h2{font-family:'Playfair Display',serif;color:var(--m);font-size:20px;margin:2px 4px 10px}
+.mt{display:grid;grid-template-columns:56px minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:8px;padding:10px 6px;border-bottom:1px solid #efe2cc;font-size:14px}
+.mt .tt{font-family:Oswald,sans-serif;color:var(--m);font-size:15px;line-height:1.1}
+.mt .tt small{display:block;font-family:'Plus Jakarta Sans';font-size:11px;color:var(--mut)}
+.mt .a,.mt .b{display:flex;align-items:center;gap:6px;font-weight:700}
+.mt .b{flex-direction:row-reverse;text-align:right}
+.mt svg{width:26px;height:30px;flex:none}
+.mt .s{text-align:center;font-family:Oswald,sans-serif;font-size:19px;font-weight:700;background:#f6ead3;border-radius:8px;padding:3px 0;color:var(--m)}
+.mt .s.lv{background:#d32f2f;color:#fff}
+.mt .s small{display:block;font-size:10px;font-family:'Plus Jakarta Sans';font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:800;color:var(--m);background:#fbf1cf;border-radius:6px;padding:2px 8px;margin:10px 4px 2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:1px;color:var(--mut);text-align:center;padding:6px 4px;border-bottom:2px solid #efe2cc}
+td{text-align:center;padding:8px 4px;border-bottom:1px solid #f3e9d8}
+td.tn{text-align:left;font-weight:700}
+td.tn div{display:flex;align-items:center;gap:8px}
+td.tn svg{width:24px;height:28px;flex:none}
+tr.q td{background:#fbf6e8}
+td.pt{font-family:Oswald,sans-serif;font-size:17px;color:var(--m);font-weight:700}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.tcard{background:#fff;border-radius:14px;padding:12px;border-top:5px solid var(--c,#6b1b25)}
+.tcard .th{display:flex;gap:10px;align-items:center}
+.tcard svg{width:48px;height:56px;flex:none}
+.tcard b{font-family:'Playfair Display',serif;font-size:18px;color:var(--m);display:block}
+.tcard .co{font-size:12.5px;color:var(--mut);font-weight:600}
+.tcard ol{list-style:none;margin-top:8px}
+.tcard li{display:flex;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid #f3e9d8;font-size:13.5px}
+.tcard li i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--c,#6b1b25);color:#fff;font-family:Oswald,sans-serif;display:grid;place-items:center;font-size:13px}
+.tcard li span{flex:1}.tcard li small{color:var(--mut)}
+.tcard li em{font-style:normal;font-weight:800;color:var(--ok);font-size:12px}
+.pdots{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:6px 14px 10px;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--gl)}
+.pdots div{display:flex;gap:5px;flex-wrap:wrap}.pdots div:last-child{justify-content:flex-end}
+.pdots i{width:16px;height:16px;border-radius:50%;display:block}
+.pdots i.in{background:#3fbf6f;box-shadow:0 0 8px #3fbf6f}.pdots i.out{background:#e53935;position:relative}
+.pdots i.out::after{content:"";position:absolute;inset:7px 2px;background:#fff;transform:rotate(45deg)}
+body.tv .pdots{font-size:.9vw;padding:.4vw 1.2vw .8vw}body.tv .pdots i{width:1.3vw;height:1.3vw}
+body.tv .tl{overflow:hidden}
+.snd{border:1.5px solid rgba(233,199,123,.5);background:rgba(255,255,255,.08);color:#fff;border-radius:20px;padding:5px 10px;font:700 12px 'Plus Jakarta Sans';margin-right:6px;min-height:30px}
+.snd.on{background:var(--gl);color:var(--md)}
+.sgate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(20,4,7,.78)}
+.sgate button{border:0;background:var(--gl);color:var(--md);font:800 clamp(18px,2vw,34px) 'Plus Jakarta Sans';padding:1.2vw 3vw;border-radius:60px;box-shadow:0 0 40px rgba(233,199,123,.5);animation:bump 1.6s infinite}
+.sgate p{color:#ecd3c8;text-align:center;margin-top:14px;font-size:clamp(13px,1.1vw,20px)}
+.whs{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:58;background:var(--md);border:3px solid var(--gl);color:var(--gl);font-family:Oswald,sans-serif;font-size:clamp(28px,4vw,72px);padding:.4em 1em;border-radius:20px;display:none;text-align:center}
+.whs small{display:block;font-family:'Plus Jakarta Sans';font-size:.35em;color:#fff;font-weight:700}
+.whs.on{display:block;animation:fadeo 3s ease forwards}
+.gol .stb{display:inline-block;background:var(--gl);color:var(--md);font:800 clamp(14px,1.6vw,28px) 'Plus Jakarta Sans';letter-spacing:2px;padding:.3em 1em;border-radius:40px;margin-bottom:10px;animation:zoom .8s both}
+.tst{background:var(--m);color:var(--gl);border-radius:6px;padding:2px 8px;margin-right:4px}
+body.tv .toast{font-size:1.5vw;padding:1vw 2vw;border-radius:1.2vw;top:2vw}
+body.tv .toast .kart{width:1.4vw;height:2vw}
+/* bagan */
+.bgn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:center}
+.bcol{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.bm{background:#fff;border-radius:12px;border:1.5px solid #ead9bd;overflow:hidden}
+.bm .bh{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--g);padding:6px 10px;background:#fbf4e4}
+.bm .bh .lvb{color:#d32f2f}
+.bm .bro{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid #f3e9d8;font-weight:700;font-size:14px;color:var(--ink)}
+.bm .bro svg{width:22px;height:26px;flex:none}
+.bm .bro span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm .bro.ph span{color:#a99;font-style:italic;font-weight:600}
+.bm .bro b{font-family:Oswald,sans-serif;font-size:17px;color:var(--m)}
+.bm .bro b small{font-size:11px;color:var(--mut);margin-left:3px}
+.bm .bro.w{background:#fbf1cf}.bm .bro.w span{color:var(--m)}
+.bm .bro.l{opacity:.55}
+.champ{text-align:center;background:linear-gradient(160deg,var(--m),var(--md));color:#fff;border-radius:14px;padding:14px}
+.champ small{display:block;font-size:11px;letter-spacing:3px;color:var(--gl);font-weight:800}
+.champ svg{width:60px;height:70px;margin:8px auto;display:block}
+.champ b{font-family:'Playfair Display',serif;font-size:20px}
+.champ p{font-family:Caveat,cursive;color:var(--gl);font-size:18px}
+body.tv .tvbot.bagan{grid-template-columns:1fr}body.tv .tvbot.bagan .sec{padding:.6vw 1vw}body.tv .tvbot.bagan h2{margin-bottom:.2vw}
+@media(max-width:700px){.bgn{grid-template-columns:1fr}}
+body.tv .bgn{gap:1.2vw}body.tv .bcol{gap:.8vw}
+body.tv .bm .bh{font-size:.75vw;padding:.3vw .7vw}body.tv .bm .bro{font-size:1.05vw;padding:.25vw .7vw}body.tv .bm .bro svg{width:1.5vw;height:1.8vw}body.tv .bm .bro b{font-size:1.2vw}
+body.tv .champ{padding:.8vw}body.tv .champ svg{width:3.6vw;height:4.2vw;margin:.3vw auto}body.tv .champ b{font-size:1.4vw}body.tv .champ small{font-size:.75vw}body.tv .champ p{font-size:1.1vw}
+/* goal overlay */
+.gol{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:radial-gradient(circle,rgba(107,27,37,.92),rgba(20,4,7,.96))}
+.gol.on{display:grid;animation:fadeo 5.2s ease forwards}
+@keyframes fadeo{0%{opacity:0}6%{opacity:1}88%{opacity:1}100%{opacity:0}}
+.gol .in{text-align:center;padding:20px}
+.gol .big{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(70px,16vw,220px);line-height:.9;color:var(--gl);letter-spacing:4px;text-shadow:0 0 40px rgba(233,199,123,.7);animation:zoom 1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes zoom{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+.gol svg{width:clamp(80px,12vw,160px);height:auto;margin:10px auto;display:block;animation:zoom 1s .2s cubic-bezier(.2,1.5,.4,1) both}
+.gol .who{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,52px);font-weight:800;animation:zoom 1s .4s both}
+.gol .tmn{font-family:Caveat,cursive;font-size:clamp(22px,3vw,40px);color:var(--gl);animation:zoom 1s .5s both}
+.gol .ss{font-family:Oswald,sans-serif;font-size:clamp(28px,4vw,56px);margin-top:10px;animation:zoom 1s .6s both}
+.cf{position:fixed;top:50%;left:50%;width:12px;height:18px;z-index:61;border-radius:2px;animation:burst 2.4s cubic-bezier(.1,.8,.3,1) forwards;pointer-events:none}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-200%);visibility:hidden;z-index:55;background:#fffaf0;color:var(--ink);border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+/* ticker */
+.tick{position:fixed;left:0;right:0;bottom:0;z-index:5;height:44px;background:var(--gl);color:var(--md);display:flex;align-items:center;overflow:hidden;border-top:3px solid var(--g)}
+.tick b{flex:none;background:var(--md);color:var(--gl);height:100%;display:flex;align-items:center;padding:0 16px;font-family:Oswald,sans-serif;letter-spacing:1px;position:relative;z-index:1}
+.tick div{white-space:nowrap;font-weight:700;font-size:15px;animation:mq 70s linear infinite;padding-left:100%}
+.tick div span{margin-right:60px}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* TV */
+body.tv{overflow:hidden;height:100vh;padding:0}
+body.tv .wrap{max-width:none;padding:0 1.6vw}
+body.tv .tabs{display:none}
+body.tv .hd{padding:1.2vw 0 .8vw}
+body.tv .ktv{font-size:2vw;padding:.3vw 1vw}
+body.tv .brand b{font-size:2.2vw}body.tv .brand small{font-size:1.6vw}
+body.tv .hclk{font-family:Oswald,sans-serif;font-size:3vw;font-weight:600}
+body.tv .live{font-size:1vw;padding:.4vw 1vw}
+body.tv .boards{grid-template-columns:1fr 1fr;gap:1.4vw}
+body.tv .sb{border-radius:1.4vw}
+body.tv .sb .top{font-size:1.15vw;padding:.8vw 1.2vw}
+body.tv .tm svg{width:6.5vw;height:7.5vw}
+body.tv .tm b{font-size:1.8vw}
+body.tv .sc .n{font-size:6vw;min-width:13vw;border-radius:1vw}
+body.tv .clock{font-size:2.2vw}
+body.tv .ph2{font-size:1vw}
+body.tv .scorers{font-size:1.05vw}
+body.tv .wrap{display:flex;flex-direction:column;height:100vh;padding-bottom:3.6vw}body.tv .boards{flex:1;min-height:0}body.tv .sb{display:flex;flex-direction:column;min-height:0}body.tv .tl{max-height:none;flex:1;min-height:0}body.tv .tvbot{flex:none}
+body.tv .ev{font-size:1.25vw}body.tv .ev small{font-size:.95vw}body.tv .ev .mn{width:3vw}
+body.tv .tl h4{font-size:.95vw}
+.tvbot{display:none}
+body.tv .tvbot{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;margin-top:1.2vw}
+body.tv .tvbot .sec{margin:0;padding:.8vw 1vw;border-radius:1.2vw}
+body.tv .tvbot table{font-size:1.1vw}body.tv .tvbot th{font-size:.8vw}body.tv .tvbot td{padding:.35vw .3vw}
+body.tv .tvbot td.tn svg{width:1.6vw;height:1.9vw}
+body.tv .tvbot h2{font-size:1.4vw;margin-bottom:.3vw}
+body.tv .tick{height:3.2vw}body.tv .tick div{font-size:1.3vw}body.tv .tick b{font-size:1.2vw}
+body.tv #view{display:none}
+/* operator */
+.op{background:#fffaf0;color:var(--ink);border-radius:16px;padding:14px;margin-top:6px}
+.op select,.op input{width:100%;font:600 16px 'Plus Jakarta Sans';padding:11px 12px;border:1.5px solid #d9c9b0;border-radius:10px;background:#fff;color:var(--ink);margin:6px 0}
+.op .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.op .btn{border:0;border-radius:12px;padding:15px 10px;font-weight:800;font-size:16px;min-height:52px}
+.b1{background:var(--m);color:#fff}.b2{background:#efe4d4;color:var(--m)}.bg{background:#2e7d4f;color:#fff}.by{background:#ffd23f;color:#3a2a24}.br{background:#e53935;color:#fff}
+.op .side{border:2px solid #efe2cc;border-radius:14px;padding:10px}
+.op .side h4{display:flex;align-items:center;gap:8px;font-family:'Playfair Display',serif;color:var(--m);font-size:16px;margin-bottom:8px}
+.op .side h4 svg{width:28px;height:32px}
+.op .side .btn{width:100%;margin-top:6px;padding:12px}
+.op .big{display:flex;justify-content:center;align-items:center;gap:14px;font-family:Oswald,sans-serif;font-size:40px;color:var(--m);margin:6px 0}
+.op .big small{font-size:18px;color:var(--mut)}
+.pk{position:fixed;inset:0;z-index:40;background:rgba(20,4,7,.7);display:grid;place-items:end center}
+.pk .bx{background:#fffaf0;color:var(--ink);width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.pk h3{font-family:'Playfair Display',serif;color:var(--m);margin-bottom:8px}
+.pk button.p{display:flex;width:100%;gap:10px;align-items:center;border:0;border-bottom:1px solid #efe2cc;background:none;padding:13px 6px;font-size:16px;font-weight:700;text-align:left;min-height:48px;color:var(--ink)}
+.pk button.p i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;font-family:Oswald,sans-serif}
+.err{color:#b3261e;font-weight:700;font-size:13px;min-height:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<div class="fx" id="fx"></div>
+<div class="wrap">
+  <div class="hd"><div class="brand"><div class="ktv">KUTTAB<span> TV</span></div><div><b>Futsal Live</b><small>Pekan Ukhuwah Santri</small></div></div><div style="text-align:right"><button class="snd" id="snd">Suara: mati</button><span class="live" id="lv">LIVE</span><div class="hclk" id="hclk"></div></div></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="boards" class="boards"></div>
+  <div class="tvbot" id="tvbot"></div>
+  <div id="view"></div>
+</div>
+<div class="tick" id="tick"><b>INFO LAGA</b><div id="tickt"></div></div>
+<div class="gol" id="gol"></div>
+<div class="toast" id="toast"></div><div class="whs" id="whs"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Alamat Google Script untuk versi Vercel. Kosongkan jika halaman ini dibuka langsung dari Google Script. */
+const API='https://script.google.com/macros/s/AKfycbzIPvFMtewSUautdtpMtcEJBquxxH9cUtzFBP-LjsBfqwPwGWrBo2AGe8FD4Njx2iS-1g/exec';
+const TPL='<?= mode ?>'; const H=location.hash.slice(1)||new URLSearchParams(location.search).get('mode')||'';
+const MODE=TPL.indexOf('?')<0?TPL:(['tv','op'].includes(H.split('-')[0])?H.split('-')[0]:'');
+const SIM_JUMAT=!API&&TPL.indexOf('?')>=0&&H.includes('jumat');
+let D=null,off=0,tab='live',seen=null,sigs='',pin='',opSt=localStorage.getItem('opst')||'Stadion 1',opL=null,pick=null,lastScore={};
+const LIVE=typeof google!=='undefined'&&google.script;
+/* ---------- data contoh untuk demo ---------- */
+const MOCK=(()=>{
+  const NM=['Khalid','Hamzah',"Sa'ad",'Zubair','Al-Fatih',"Mush'ab",'Thariq','Ubaidah'];
+  const CO=['Ust. Risqi','Ust. Ebnal','Ust. Intizom','Ust. Ariqoh','Ust. Yedi','Ust. Amir','Ust. Made','Ust. Iqbal'];
+  const P=['Ahmad','Umar','Ali','Hasan','Husain','Bilal','Zaid','Salman','Usman','Yusuf','Ibrahim','Musa','Isa','Harun','Idris','Dawud','Sulaiman','Yahya','Zakariya','Ilyas'];
+  const tim=[],pemain=[];['A','B'].forEach((L,li)=>{for(let k=1;k<=4;k++){const i=li*4+k-1;tim.push({kode:L+k,nama:'Tim '+NM[i],liga:L,coach:CO[i]});for(let n=1;n<=10;n++)pemain.push({tim:L+k,no:String(n),nama:P[(i*3+n)%20]+' '+String.fromCharCode(64+((i+n)%26)+1),kelas:(n%2?'KA ':'KQ ')+((n%4)+1)});}});
+  const jam=['10.05','10.23','10.41','10.59','11.17','11.35'],pas=[[1,2],[3,4],[1,3],[2,4],[1,4],[2,3]];let laga=[],id=1;
+  pas.forEach((p,i)=>{laga.push({id:id++,hari:'Kamis',tahap:'Liga A',stadion:'Stadion 1',jam:jam[i],t1:'A'+p[0],t2:'A'+p[1],status:i<2?'Selesai':i==2?'Babak 2':'Belum',mulai:0});laga.push({id:id++,hari:'Kamis',tahap:'Liga B',stadion:'Stadion 2',jam:jam[i],t1:'B'+p[0],t2:'B'+p[1],status:i<2?'Selesai':i==2?'Babak 1':'Belum',mulai:0});});
+  laga.push({id:id++,hari:'Jumat',tahap:'Semifinal 1',stadion:'Stadion 1',jam:'08.00',t1:'Juara A',t2:'Runner-up B',status:'Belum',mulai:0});
+  laga.push({id:id++,hari:'Jumat',tahap:'Semifinal 2',stadion:'Stadion 2',jam:'08.00',t1:'Juara B',t2:'Runner-up A',status:'Belum',mulai:0});
+  laga.push({id:id++,hari:'Jumat',tahap:'Final',stadion:'Stadion 1',jam:'08.30',t1:'Pemenang SF1',t2:'Pemenang SF2',status:'Belum',mulai:0});
+  laga.push({id:id++,hari:'Jumat',tahap:'Perebutan Juara 3',stadion:'Stadion 2',jam:'08.30',t1:'Kalah SF1',t2:'Kalah SF2',status:'Belum',mulai:0});
+  const now=Date.now();laga[4].mulai=now-130000;laga[5].mulai=now-200000;
+  const pn=(t,n)=>pemain.find(x=>x.tim===t&&x.no==n).nama;
+  let ev=[],eid=1;const add=(l,b,m,j,t,n)=>ev.push({id:eid++,laga:l,babak:b,menit:m,jenis:j,tim:t,pemain:pn(t,n)});
+  add(1,1,3,'Gol','A1',7);add(1,2,7,'Gol','A2',4);add(1,2,9,'Gol','A1',9);add(2,1,2,'Gol','B1',5);add(2,1,4,'Kuning','B2',3);add(3,1,4,'Gol','A3',8);add(3,2,8,'Gol','A4',2);add(3,2,9,'Gol','A4',6);
+  add(4,1,1,'Gol','B3',10);add(5,1,2,'Gol','A1',7);add(5,1,4,'Kuning','A3',5);add(5,2,6,'Gol','A3',1);add(6,1,2,'Gol','B1',2);
+  const g=()=>({menit:5,tim,pemain,laga:JSON.parse(JSON.stringify(laga)),ev:JSON.parse(JSON.stringify(ev)),now:Date.now()});
+  const L=id=>laga.find(x=>x.id===id);
+  return {getData:g,cekPin:p=>{if(p!=='1812')throw new Error('PIN operator salah');return true},
+    setStatus:(id,s)=>{const l=L(id);l.status=s;l.mulai=(s==='Babak 1'||s==='Babak 2')?Date.now():0;return g()},
+    addEvent:(id,b,m,j,t,p)=>{ev.push({id:eid++,laga:id,babak:b,menit:m,jenis:j,tim:t,pemain:p});return g()},
+    undo:id=>{for(let i=ev.length-1;i>=0;i--)if(ev[i].laga===id){ev.splice(i,1);break}return g()}};
+})();
+const APIMAP={getData:()=>({api:'data'}),cekPin:p=>({api:'pin',pin:p}),setStatus:(id,st,p)=>({api:'status',id,status:st,pin:p}),addEvent:(id,b,m,j,t,pm,p)=>({api:'event',id,babak:b,menit:m,jenis:j,tim:t,pemain:pm,pin:p}),undo:(id,p)=>({api:'undo',id,pin:p})};
+function call(fn,...a){if(API&&!LIVE)return fetch(API+'?'+new URLSearchParams(APIMAP[fn](...a)),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
+  return new Promise((ok,no)=>{if(LIVE)google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a);else{try{ok(MOCK[fn](...a))}catch(e){no(e)}}})}
+/* ---------- logika ---------- */
+const PAL=[['#6b1b25','#e9c77b'],['#1f4e79','#f3d27a'],['#2e6b3f','#f6e7b0'],['#5b2a86','#f0d9ff'],['#b5541c','#ffe3b0'],['#1d6f73','#d8f3f0'],['#3a2a24','#e9c77b'],['#a01f3a','#ffffff']];
+const tIdx=k=>Math.max(0,D.tim.findIndex(t=>t.kode===k));
+function crest(k){const t=team(k);if(t.ph)return `<svg viewBox="0 0 64 74"><path d="M32 2 60 12v24c0 18-12 29-28 36C16 65 4 54 4 36V12z" fill="rgba(255,255,255,.08)" stroke="#bba" stroke-width="2" stroke-dasharray="4 4"/><text x="32" y="46" text-anchor="middle" font-family="Oswald" font-size="24" fill="#bba">?</text></svg>`;
+  const [a,b]=PAL[tIdx(t.kode)%8];const w=t.nama.replace(/^Tim\s+/i,'');const ini=w.replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase()||'K';
+  return `<svg viewBox="0 0 64 74"><path d="M32 2 60 12v24c0 18-12 29-28 36C16 65 4 54 4 36V12z" fill="${a}" stroke="${b}" stroke-width="3"/><path d="M32 8 54 16v20c0 14-9 23-22 29V8z" fill="rgba(255,255,255,.1)"/><path d="M10 22h44" stroke="${b}" stroke-width="2" opacity=".7"/><text x="32" y="52" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="28" fill="${b}">${esc(ini)}</text><path d="M24 16l2 3 3-3 3 3 3-3 3 3 2-3" fill="none" stroke="${b}" stroke-width="1.8"/></svg>`}
+const byTahap=t=>D.laga.find(l=>l.tahap===t);
+function team(k){
+  let r=D.tim.find(t=>t.kode===k); if(r) return r;
+  let m=k.match(/^(Juara|Runner-up) ([AB])$/); if(m){const st=stand(m[2]);const all=D.laga.filter(l=>l.tahap==='Liga '+m[2]);if(all.length&&all.every(l=>l.status==='Selesai')){const x=st[m[1]==='Juara'?0:1];if(x)return x.t;}}
+  m=k.match(/^(Pemenang|Kalah) SF([12])$/); if(m){const l=byTahap('Semifinal '+m[2]);if(l&&l.status==='Selesai'){const w=winner(l);if(w)return team(m[1]==='Pemenang'?w:(w===rk(l.t1)?rk(l.t2):rk(l.t1)));}}
+  return {kode:k,nama:k,ph:true};}
+const rk=k=>team(k).kode;
+const evs=l=>D.ev.filter(e=>e.laga===l.id);
+function score(l){const a=rk(l.t1),b=rk(l.t2);let s=[0,0],p=[0,0];evs(l).forEach(e=>{if(e.jenis==='Gol'){if(e.tim===a)s[0]++;else if(e.tim===b)s[1]++;}if(e.jenis==='Penalti Masuk'){if(e.tim===a)p[0]++;else if(e.tim===b)p[1]++;}});return {s,p,pen:evs(l).some(e=>e.jenis.startsWith('Penalti'))};}
+function winner(l){const {s,p}=score(l);if(s[0]!==s[1])return s[0]>s[1]?rk(l.t1):rk(l.t2);if(p[0]!==p[1])return p[0]>p[1]?rk(l.t1):rk(l.t2);return null;}
+function stand(L){const T=D.tim.filter(t=>t.liga===L).map(t=>({t,M:0,m:0,s:0,k:0,gm:0,gk:0,p:0}));const f=k=>T.find(x=>x.t.kode===k);
+  D.laga.filter(l=>l.tahap==='Liga '+L&&l.status==='Selesai').forEach(l=>{const a=f(l.t1),b=f(l.t2);if(!a||!b)return;const {s}=score(l);a.M++;b.M++;a.gm+=s[0];a.gk+=s[1];b.gm+=s[1];b.gk+=s[0];if(s[0]>s[1]){a.m++;b.k++;a.p+=3}else if(s[0]<s[1]){b.m++;a.k++;b.p+=3}else{a.s++;b.s++;a.p++;b.p++}});
+  return T.sort((x,y)=>y.p-x.p||(y.gm-y.gk)-(x.gm-x.gk)||y.gm-x.gm);}
+const running=l=>['Babak 1','Jeda','Babak 2','Penalti'].includes(l.status);
+const KO=l=>!l.tahap.startsWith('Liga');
+function featured(st){const L=D.laga.filter(l=>l.stadion===st);return L.find(running)||L.find(l=>l.status==='Belum')||L.filter(l=>l.status==='Selesai').pop();}
+function clk(l){const M=D.menit||5;if(l.status==='Belum')return {t:l.jam?'Kick-off '+l.jam:'Belum mulai',ph:l.hari};if(l.status==='Selesai')return {t:'FT',ph:'SELESAI'};if(l.status==='Jeda')return {t:'HT',ph:'JEDA BABAK'};if(l.status==='Penalti'){const {p}=score(l);return {t:'PEN '+p[0]+' - '+p[1],ph:'ADU PENALTI'};}
+  const el=Math.max(0,Math.floor((Date.now()+off-l.mulai)/1000));const base=l.status==='Babak 2'?M*60:0;let x=Math.min(el,M*60)+base;let t=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');if(el>M*60)t+=' +'+Math.floor((el-M*60)/60)+"'";return {t,ph:l.status.toUpperCase()};}
+const BALL='<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="9" fill="#fff" stroke="#222" stroke-width="1"/><path d="M10 5l4 3-1.5 4.5h-5L6 8z" fill="#222"/></svg>';
+const icon=j=>j==='Gol'?BALL:j==='Kuning'?'<i class="kart y"></i>':j==='Merah'?'<i class="kart rd"></i>':j==='Penalti Masuk'?BALL:'<span style="color:#e53935;font-weight:900">×</span>';
+const jl=j=>({Gol:'Gol','Kuning':'Kartu kuning','Merah':'Kartu merah','Penalti Masuk':'Adu penalti: masuk','Penalti Gagal':'Adu penalti: gagal'}[j]||j);
+/* ---------- tampilan ---------- */
+function board(st,lg){const l=lg||featured(st);if(!l)return `<div class="sb"><div class="top"><span>${esc(st)}</span></div><div class="empty">Belum ada laga</div></div>`;
+  const {s,p,pen}=score(l);const c=clk(l);const a=rk(l.t1),b=rk(l.t2);const E=evs(l);
+  const gs=k=>E.filter(e=>e.jenis==='Gol'&&e.tim===k).map(e=>esc(e.pemain)+" "+e.menit+"'").join(', ');
+  const key=l.id;const bump=lastScore[key]&&lastScore[key]!==s.join('-');lastScore[key]=s.join('-');
+  return `<div class="sb"><div class="top"><span>${esc(st)} · ${esc(l.tahap)}</span>${running(l)?'<span class="live">LIVE</span>':`<span>${esc(l.hari)}${l.jam?' · '+esc(l.jam):''}</span>`}</div>
+  <div class="mid"><div class="tm${team(l.t1).ph?' ph':''}">${crest(l.t1)}<b>${esc(team(l.t1).nama)}</b></div>
+  <div class="sc"><div class="n${bump?' bump':''}">${l.status==='Belum'?'VS':s[0]+' - '+s[1]}</div>${pen&&l.status==='Selesai'?`<div class="pen">Menang adu penalti ${p[0]} - ${p[1]}</div>`:''}<div class="clock" data-clk="${l.id}">${esc(c.t)}</div><div class="ph2" data-ph="${l.id}">${esc(c.ph)}</div></div>
+  <div class="tm${team(l.t2).ph?' ph':''}">${crest(l.t2)}<b>${esc(team(l.t2).nama)}</b></div></div>
+  <div class="scorers"><div>${gs(a)}</div><div>${gs(b)}</div></div>${pen?`<div class="pdots"><div>${pd(E,a)}</div><span>PENALTI</span><div>${pd(E,b)}</div></div>`:''}
+  <div class="tl"><h4>LINIMASA</h4>${E.length?E.slice().reverse().map(e=>`<div class="ev${e.tim===b?' r':''}"><span class="mn">${e.jenis.startsWith('Penalti')?'P':e.menit+"'"}</span><span class="ic">${icon(e.jenis)}</span><div>${esc(e.pemain||'-')}<small>${jl(e.jenis)} · ${esc(team(e.tim).nama)}</small></div></div>`).join(''):'<div class="empty">Belum ada kejadian</div>'}</div></div>`;}
+function pd(E,k){return E.filter(e=>e.tim===k&&e.jenis.startsWith('Penalti')).map(e=>`<i class="${e.jenis==='Penalti Masuk'?'in':'out'}"></i>`).join('')}
+function mrow(l){const {s,p,pen}=score(l);const lv=running(l);return `<div class="mt"><div class="tt">${esc(l.jam||'-')}<small>${esc(l.stadion.replace('Stadion','Std.'))}</small></div><div class="a">${crest(l.t1)}<span>${esc(team(l.t1).nama)}</span></div><div class="s${lv?' lv':''}">${l.status==='Belum'?'vs':s[0]+'-'+s[1]}<small>${lv?'LIVE':l.status==='Selesai'?(pen?'pen '+p[0]+'-'+p[1]:'FT'):''}</small></div><div class="b">${crest(l.t2)}<span>${esc(team(l.t2).nama)}</span></div></div>`;}
+function jadwal(){let h='<div class="sec"><h2>Jadwal & Hasil</h2>';const tah=[...new Set(D.laga.map(l=>l.hari+'|'+l.tahap.replace(/ \d$/,'')))];
+  ['Kamis','Jumat'].forEach(hr=>{const L=D.laga.filter(l=>l.hari===hr);if(!L.length)return;h+=`<h3>${hr.toUpperCase()}${hr==='Kamis'?' · BABAK LIGA':' · BABAK GUGUR'}</h3>`;
+    let last='';L.forEach(l=>{const tg=l.tahap.startsWith('Liga')?'':l.tahap;if(tg&&tg!==last){h+=`<span class="tag">${esc(tg)}</span>`;last=tg;}h+=mrow(l);});});
+  return h+'</div>';}
+function klas(L,mini){const st=stand(L);return `<div class="sec"><h2>Klasemen Liga ${L}</h2><table><tr><th style="text-align:left">TIM</th><th>M</th>${mini?'':'<th>MN</th><th>S</th><th>K</th>'}<th>GM</th><th>GK</th><th>SG</th><th>POIN</th></tr>${st.map((x,i)=>`<tr class="${i<2?'q':''}"><td class="tn"><div>${crest(x.t.kode)}<span>${esc(x.t.nama)}</span></div></td><td>${x.M}</td>${mini?'':`<td>${x.m}</td><td>${x.s}</td><td>${x.k}</td>`}<td>${x.gm}</td><td>${x.gk}</td><td>${x.gm-x.gk}</td><td class="pt">${x.p}</td></tr>`).join('')}</table>${mini?'':'<p style="font-size:12px;color:var(--mut);margin-top:8px">Juara dan runner-up liga (baris berwarna) lolos ke semifinal Jumat.</p>'}</div>`;}
+function bm(l){if(!l)return '';const {s,p,pen}=score(l);const done=l.status==='Selesai';const w=done?winner(l):null;const lv=running(l);
+  const row=(k,i)=>{const t=team(k);const cls=t.ph?'ph':(w?(t.kode===w?'w':'l'):'');return `<div class="bro ${cls}">${crest(k)}<span>${esc(t.nama)}</span>${l.status==='Belum'?'':`<b>${s[i]}${pen?`<small>(${p[i]})</small>`:''}</b>`}</div>`};
+  return `<div class="bm"><div class="bh"><span>${esc(l.tahap.toUpperCase())}</span><span class="${lv?'lvb':''}">${lv?'LIVE':done?'SELESAI':esc((l.jam||'')+' '+l.stadion.replace('Stadion','Std.'))}</span></div>${row(l.t1,0)}${row(l.t2,1)}</div>`;}
+function bagan(){const f=byTahap('Final'),j3=byTahap('Perebutan Juara 3');const w=f&&f.status==='Selesai'?winner(f):null;const w3=j3&&j3.status==='Selesai'?winner(j3):null;
+  return `<div class="sec"><h2>Bagan Babak Gugur</h2><div class="bgn"><div class="bcol">${bm(byTahap('Semifinal 1'))}${bm(byTahap('Semifinal 2'))}</div><div class="bcol">${bm(f)}${bm(j3)}</div><div class="bcol">${w?`<div class="champ"><small>JUARA 1</small>${crest(w)}<b>${esc(team(w).nama)}</b><p>Barakallahu fiikum</p></div>`:`<div class="champ"><small>JUARA 1</small>${crest('?')}<b>Menunggu final</b></div>`}${w3?`<div class="bm"><div class="bh"><span>JUARA 3</span></div><div class="bro w">${crest(w3)}<span>${esc(team(w3).nama)}</span></div></div>`:''}</div></div></div>`;}
+const isJumat=()=>{const L=D.laga.filter(l=>l.tahap.startsWith('Liga'));return L.length&&L.every(l=>l.status==='Selesai')};
+function tims(){const gol={};D.ev.filter(e=>e.jenis==='Gol').forEach(e=>{gol[e.tim+'|'+e.pemain]=(gol[e.tim+'|'+e.pemain]||0)+1});
+  return '<div class="sec"><h2>Tim & Pemain</h2><div class="tgrid">'+D.tim.map(t=>`<div class="tcard" style="--c:${PAL[tIdx(t.kode)%8][0]}"><div class="th">${crest(t.kode)}<div><b>${esc(t.nama)}</b><span class="co">Liga ${esc(t.liga)} · Coach ${esc(t.coach||'-')}</span></div></div><ol>${D.pemain.filter(p=>p.tim===t.kode).map(p=>{const g=gol[t.kode+'|'+p.nama];return `<li><i>${esc(p.no)}</i><span>${esc(p.nama)} <small>${esc(p.kelas)}</small></span>${g?`<em>${g} gol</em>`:''}</li>`}).join('')}</ol></div>`).join('')+'</div></div>';}
+function top(){const m={};D.ev.filter(e=>e.jenis==='Gol').forEach(e=>{const k=e.tim+'|'+e.pemain;m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5);}
+function ticker(){const done=D.laga.filter(l=>l.status==='Selesai').slice(-6).map(l=>{const {s}=score(l);return `${team(l.t1).nama} ${s[0]}-${s[1]} ${team(l.t2).nama}`});
+  const nx=D.laga.filter(l=>l.status==='Belum').slice(0,4).map(l=>`${l.jam||l.hari} ${l.stadion}: ${team(l.t1).nama} vs ${team(l.t2).nama}`);
+  const tp=top().map(([k,n])=>`${k.split('|')[1]} (${team(k.split('|')[0]).nama}) ${n} gol`);
+  const parts=[...(done.length?['HASIL: '+done.join(' · ')]:[]),...(nx.length?['BERIKUTNYA: '+nx.join(' · ')]:[]),...(tp.length?['TOP SKOR: '+tp.join(' · ')]:[]),'Jaga sportivitas, salaman sebelum dan sesudah laga','Kuttab Ummul Quro Indonesia · SAKUQI #1dekadesakuqi'];
+  const t=parts.map(x=>`<span>${esc(x)}</span>`).join('');$('#tickt').innerHTML=t+t;}
+function render(force){
+  const sig=JSON.stringify([D.laga,D.ev,D.tim,D.pemain,tab]);if(!force&&sig===sigs){tickClock();return;}sigs=sig;
+  if(MODE==='op'){op();tickClock();return;}
+  $('#boards').innerHTML=(tab==='live'||MODE==='tv')?board('Stadion 1')+board('Stadion 2'):'';
+  if(MODE==='tv'){const j=isJumat();$('#tvbot').classList.toggle('bagan',!!j);$('#tvbot').innerHTML=j?bagan():klas('A',true)+klas('B',true);}
+  else $('#view').innerHTML=tab==='live'?(top().length?`<div class="sec"><h2>Top Skor</h2>${top().map(([k,n],i)=>`<div class="mt" style="grid-template-columns:30px 30px minmax(0,1fr) 60px"><b style="color:var(--g);font-family:Oswald">${i+1}</b>${crest(k.split('|')[0])}<span style="font-weight:700">${esc(k.split('|')[1])} <small style="color:var(--mut)">${esc(team(k.split('|')[0]).nama)}</small></span><div class="s">${n}</div></div>`).join('')}</div>`:'')+jadwal()
+    :tab==='jadwal'?jadwal():tab==='klasemen'?klas('A')+klas('B'):tab==='bagan'?bagan():tims();
+  ticker();tickClock();}
+function tickClock(){if(!D)return;document.querySelectorAll('[data-clk]').forEach(e=>{const l=D.laga.find(x=>x.id==e.dataset.clk);if(l){const c=clk(l);e.textContent=c.t;const p=document.querySelector(`[data-ph="${l.id}"]`);if(p)p.textContent=c.ph;}});
+  const d=new Date();$('#hclk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+/* ---------- gol & kartu ---------- */
+function celebrate(e){const l=D.laga.find(x=>x.id===e.laga);if(!l)return;const {s}=score(l);
+  if(e.jenis==='Gol'){const g=$('#gol');g.innerHTML=`<div class="in"><div class="stb">${esc(l.stadion.toUpperCase())} · ${esc(l.tahap.toUpperCase())}</div><div class="big">GOOOL!</div>${crest(e.tim)}<div class="who">${esc(e.pemain||'')}</div><div class="tmn">${esc(team(e.tim).nama)} · menit ${e.menit}</div><div class="ss">${esc(team(l.t1).nama)} ${s[0]} - ${s[1]} ${esc(team(l.t2).nama)}</div></div>`;
+    g.classList.remove('on');void g.offsetWidth;g.classList.add('on');const C=['#e9c77b','#fff','#c4505e','#c49a55','#ffd23f'];for(let k=0;k<60;k++){const c=document.createElement('i');c.className='cf';const a=Math.random()*Math.PI*2,d=20+Math.random()*45;c.style.cssText=`background:${C[k%5]};--x:${Math.cos(a)*d}vw;--y:${Math.sin(a)*d}vh;--r:${Math.random()*900-450}deg`;document.body.appendChild(c);setTimeout(()=>c.remove(),2500);}
+    setTimeout(()=>g.classList.remove('on'),5300);SFX.vo('gol');}
+  else if(e.jenis==='Penalti Masuk'||e.jenis==='Penalti Gagal'){const ok=e.jenis==='Penalti Masuk';const {p}=score(l);flash((ok?'MASUK!':'GAGAL'),`${esc(l.stadion)} · ${esc(e.pemain||'')} · ${esc(team(e.tim).nama)}<br>Adu penalti ${p[0]} - ${p[1]}`);SFX.vo(ok?'penaltiMasuk':'penaltiGagal');}
+  else if(e.jenis==='Kuning'||e.jenis==='Merah'){SFX.vo(e.jenis==='Kuning'?'kuning':'merah');const t=$('#toast');t.innerHTML=`${icon(e.jenis)}<span><b class="tst">${esc(l.stadion)}</b> ${jl(e.jenis)} · ${esc(e.pemain)} (${esc(team(e.tim).nama)}) ${e.menit}'</span>`;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500);}}
+let prevSt=null;
+function flash(t,sub){const w=$('#whs');w.innerHTML=t+(sub?`<small>${sub}</small>`:'');w.classList.remove('on');void w.offsetWidth;w.classList.add('on');setTimeout(()=>w.classList.remove('on'),3100);}
+function detectSt(){const cur={};D.laga.forEach(l=>cur[l.id]=l.status);if(prevSt){D.laga.forEach(l=>{const a=prevSt[l.id],b=l.status;if(a===undefined||a===b)return;const nm=`${esc(team(l.t1).nama)} vs ${esc(team(l.t2).nama)} · ${esc(l.stadion)}`;
+  if(b==='Babak 1'){SFX.whistle(1,1.1);flash('KICK-OFF',nm);}else if(b==='Babak 2'&&a==='Jeda'){SFX.whistle(1,1.1);flash('BABAK 2',nm);}else if(b==='Jeda'){SFX.whistle(2,.6);flash('JEDA',nm);}
+  else if(b==='Penalti'){SFX.whistle(2,.6);flash('ADU PENALTI',nm);}else if(b==='Selesai'){SFX.whistle(3,.7);const {s,p,pen}=score(l);flash('FULL TIME',`${esc(team(l.t1).nama)} ${s[0]} - ${s[1]} ${esc(team(l.t2).nama)}${pen?` (pen ${p[0]}-${p[1]})`:''}`);}});}prevSt=cur;}
+function detect(){if(MODE==='op')return;detectSt();const ids=D.ev.map(e=>e.id);if(seen===null){seen=new Set(ids);return;}const nw=D.ev.filter(e=>!seen.has(e.id));ids.forEach(i=>seen.add(i));const g=nw.filter(e=>e.jenis==='Gol');(g.length?g.slice(-1):nw.slice(-1)).forEach(celebrate);}
+/* ---------- operator ---------- */
+function curBabak(l){return l.status==='Babak 1'?1:l.status==='Penalti'?3:2}
+function curMenit(l){const M=D.menit||5;if(l.status==='Penalti')return 2*M;if(!running(l)||l.status==='Jeda')return l.status==='Jeda'?M:(l.status==='Selesai'?2*M:0);const el=Math.max(0,(Date.now()+off-l.mulai)/1000);return Math.min(Math.ceil(el/60)||1,M+9)+(l.status==='Babak 2'?M:0);}
+function op(){
+  if(!pin){$('#boards').innerHTML='';$('#view').innerHTML=`<div class="op"><h2 style="font-family:'Playfair Display';color:var(--m)">Masuk operator</h2><input id="pi" type="password" inputmode="numeric" placeholder="PIN operator"><button class="btn b1" style="width:100%" id="pb">Masuk</button><div class="err" id="pe"></div></div>`;
+    $('#pb').onclick=()=>{const p=$('#pi').value.trim();call('cekPin',p).then(()=>{pin=p;render(true)}).catch(e=>$('#pe').textContent=e.message||'PIN salah')};return;}
+  const L=D.laga.filter(l=>l.stadion===opSt);if(!opL||!L.find(l=>l.id===opL))opL=(featured(opSt)||L[0]||{}).id;const l=D.laga.find(x=>x.id===opL);
+  $('#boards').innerHTML=l?board(opSt,l).replace('class="tl"','class="tl" style="max-height:160px"'):'';
+  if(!l){$('#view').innerHTML='<div class="op">Tidak ada laga</div>';return;}
+  const {s}=score(l);const a=rk(l.t1),b=rk(l.t2);const ph=team(l.t1).ph||team(l.t2).ph;
+  const {p}=score(l);const tie=s[0]===s[1];const hasPen=evs(l).some(e=>e.jenis.startsWith('Penalti'));
+  const nextBtn={'Belum':['Mulai Babak 1','Babak 1','bg'],'Babak 1':['Akhiri Babak 1 (jeda)','Jeda','b1'],'Jeda':['Mulai Babak 2','Babak 2','bg'],
+    'Babak 2':KO(l)&&tie?['Skor seri: lanjut adu penalti','Penalti','b1']:['Peluit akhir (selesai)','Selesai','b1'],
+    'Penalti':p[0]!==p[1]?['Akhiri adu penalti (selesai)','Selesai','b1']:['Adu penalti masih seri '+p[0]+' - '+p[1],'','b2'],
+    'Selesai':['Buka lagi (koreksi)',hasPen?'Penalti':'Babak 2','b2']}[l.status];
+  const isPen=l.status==='Penalti';
+  const side=(k,nm)=>`<div class="side"><h4>${crest(k)}${esc(nm)}</h4>${isPen?`<button class="btn bg" data-ev="Penalti Masuk" data-t="${k}">Penalti masuk</button><button class="btn br" data-ev="Penalti Gagal" data-t="${k}">Penalti gagal</button>`:`<button class="btn bg" data-ev="Gol" data-t="${k}">Gol</button>`}<div class="row" style="margin-top:0"><button class="btn by" data-ev="Kuning" data-t="${k}">Kuning</button><button class="btn br" data-ev="Merah" data-t="${k}">Merah</button></div></div>`;
+  $('#view').innerHTML=`<div class="op"><div class="row" style="margin-top:0"><select id="ost">${['Stadion 1','Stadion 2'].map(x=>`<option ${x===opSt?'selected':''}>${x}</option>`).join('')}</select><select id="olg">${L.map(x=>`<option value="${x.id}" ${x.id===opL?'selected':''}>${esc((x.jam||x.hari)+' · '+team(x.t1).nama+' vs '+team(x.t2).nama)}${x.status!=='Belum'?' ('+x.status+')':''}</option>`).join('')}</select></div>
+  ${ph?'<p class="err">Tim laga ini belum ditentukan (menunggu hasil laga sebelumnya).</p>':''}
+  <button class="btn ${nextBtn[2]}" style="width:100%;margin-top:8px" id="nx" ${ph||!nextBtn[1]?'disabled':''}>${nextBtn[0]}</button>
+  <div class="row">${side(a,team(l.t1).nama)}${side(b,team(l.t2).nama)}</div>
+  <button class="btn b2" style="width:100%;margin-top:12px" id="ud">Batalkan kejadian terakhir</button><div class="err" id="oe"></div></div>`;
+  $('#ost').onchange=e=>{opSt=e.target.value;localStorage.setItem('opst',opSt);opL=null;render(true)};
+  $('#olg').onchange=e=>{opL=Number(e.target.value);render(true)};
+  $('#nx').onclick=()=>{if(!nextBtn[1])return;act('setStatus',l.id,nextBtn[1],pin)};
+  $('#ud').onclick=()=>act('undo',l.id,pin);
+  document.querySelectorAll('[data-ev]').forEach(x=>x.onclick=()=>{if(ph)return;picker(l,x.dataset.ev,x.dataset.t)});}
+function picker(l,j,k){const P=D.pemain.filter(p=>p.tim===k);const d=document.createElement('div');d.className='pk';
+  d.innerHTML=`<div class="bx"><h3>${jl(j)} · ${esc(team(k).nama)}</h3><p style="font-size:13px;color:var(--mut);margin-bottom:6px">${l.status==='Penalti'?'Adu penalti':'Menit '+curMenit(l)+"'"} · ketuk nama pemain penendang</p>${P.map(p=>`<button class="p" data-n="${esc(p.nama)}"><i>${esc(p.no)}</i>${esc(p.nama)}</button>`).join('')}<button class="p" data-n=""><i>?</i>Tanpa nama</button><button class="btn b2" style="width:100%;margin-top:10px;border:0;border-radius:12px;padding:14px;font-weight:800" id="pc">Batal</button></div>`;
+  document.body.appendChild(d);pick=d;d.querySelector('#pc').onclick=()=>{d.remove();pick=null};
+  d.querySelectorAll('button.p').forEach(b=>b.onclick=()=>{d.remove();pick=null;act('addEvent',l.id,curBabak(l),curMenit(l),j,k,b.dataset.n,pin)});}
+function act(fn,...a){const e=$('#oe');if(e)e.textContent='Menyimpan…';call(fn,...a).then(d=>{D=d;off=d.now-Date.now();render(true)}).catch(err=>{if($('#oe'))$('#oe').textContent=err.message||'Gagal, coba lagi';if(/PIN/.test(err.message||''))pin='';})}
+/* ---------- suara ----------
+   VO (rekaman suara) untuk tiap kejadian. Kosong = pakai suara bawaan (peluit dan sorak).
+   Isi dengan link file audio (mp3/m4a) atau data:audio/...;base64,... */
+const VO={gol:'',penaltiMasuk:'',penaltiGagal:'',kuning:'',merah:''};
+const SFX=(()=>{let ac=null,on=false;
+  const ctx=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
+  function noise(t,d){const c=ctx(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;s.start(t);return s;}
+  function whistle(n,len){if(!on)return;const c=ctx();let t=c.currentTime+.05;for(let k=0;k<n;k++){const d=(k===n-1&&n>1)?len*1.6:len;
+    const o=c.createOscillator(),lf=c.createOscillator(),lg=c.createGain(),g=c.createGain();o.type='sine';o.frequency.value=2750;lf.frequency.value=28;lg.gain.value=160;lf.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.03);g.gain.setValueAtTime(.32,t+d-.06);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(c.destination);o.start(t);lf.start(t);o.stop(t+d);lf.stop(t+d);
+    const nz=noise(t,d),bp=c.createBiquadFilter(),ng=c.createGain();bp.type='bandpass';bp.frequency.value=2750;bp.Q.value=3;ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.08,t+.03);ng.gain.linearRampToValueAtTime(0,t+d);nz.connect(bp).connect(ng).connect(c.destination);
+    t+=d+.18;}}
+  function crowd(t,d,peak){const c=ctx();[[500,1],[900,1.2],[1500,.8],[2400,.5]].forEach(([f,q])=>{const nz=noise(t,d),bp=c.createBiquadFilter(),g=c.createGain();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.35);g.gain.setValueAtTime(peak,t+d*.45);g.gain.exponentialRampToValueAtTime(.001,t+d);nz.connect(bp).connect(g).connect(c.destination);});}
+  function horn(t){const c=ctx();[[0,.18],[.24,.18],[.5,.7]].forEach(([dt,d])=>{[262,330,392,523].forEach(f=>{const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=1800;
+    g.gain.setValueAtTime(0,t+dt);g.gain.linearRampToValueAtTime(.05,t+dt+.02);g.gain.setValueAtTime(.05,t+dt+d-.05);g.gain.linearRampToValueAtTime(0,t+dt+d);o.connect(lp).connect(g).connect(c.destination);o.start(t+dt);o.stop(t+dt+d);});});}
+  return {get on(){return on},
+    enable(){ctx().resume();on=true;},disable(){on=false;},
+    whistle,
+    goal(){if(!on)return;const t=ctx().currentTime+.05;whistle(1,.5);crowd(t+.2,4.5,.5);horn(t+.9);},
+    net(){if(!on)return;const t=ctx().currentTime+.05;crowd(t,2.6,.4);},
+    miss(){if(!on)return;const c=ctx(),t=c.currentTime+.05,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(110,t+.6);g.gain.setValueAtTime(.2,t);g.gain.linearRampToValueAtTime(0,t+.7);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.7);crowd(t,1.4,.15);},
+    vo(name){if(!on)return;const t=ctx().currentTime+.05;
+      if(name==='gol'){whistle(1,.5);crowd(t+.2,4.5,VO.gol?.25:.5);if(!VO.gol)horn(t+.9);}
+      else if(name==='penaltiMasuk')crowd(t,2.6,VO.penaltiMasuk?.2:.4);
+      else if(name==='penaltiGagal'&&!VO.penaltiGagal)this.miss();
+      else if((name==='kuning'||name==='merah')&&!VO[name])whistle(1,.35);
+      if(VO[name]){const a=new Audio(VO[name]);a.volume=1;setTimeout(()=>a.play().catch(()=>{}),name==='gol'?600:150);}},
+    test(){whistle(1,.5);}};})();
+function sndBtn(){const b=$('#snd');b.textContent=SFX.on?'Suara: nyala':'Suara: mati';b.classList.toggle('on',SFX.on);}
+$('#snd').onclick=()=>{SFX.on?SFX.disable():(SFX.enable(),SFX.test());sndBtn();};
+if(MODE==='op')$('#snd').style.display='none';
+if(MODE==='tv'){const g=document.createElement('div');g.className='sgate';g.innerHTML='<div><button>Mulai tayang dengan suara</button><p>Klik sekali saat TV dinyalakan. Browser hanya mengizinkan suara setelah ada klik.</p></div>';document.body.appendChild(g);
+  g.onclick=()=>{SFX.enable();SFX.test();sndBtn();g.remove();document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});};}
+/* ---------- mulai ---------- */
+function tabs(){$('#tabs').innerHTML=[['live','Live'],['jadwal','Jadwal'],['klasemen','Klasemen'],['bagan','Bagan'],['tim','Tim & Pemain']].map(([k,n])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;tabs();render(true)})}
+function load(){if(pick)return;call('getData').then(d=>{D=d;off=d.now-Date.now();detect();render()}).catch(()=>{})}
+if(MODE==='tv')document.body.classList.add('tv');
+if(MODE==='op'){$('#tabs').style.display='none';$('#tick').style.display='none';$('#lv').textContent='OPERATOR';}
+else tabs();
+{let fx='';for(let k=0;k<22;k++){const z=6+Math.random()*16;fx+=`<i class="${k%3?'ci':'st'}" style="left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s;${k%4==0?'background:#fff':''}"></i>`;}$('#fx').innerHTML=fx;}
+load();setInterval(load,3000);
+/* demo: simulasi hari Jumat (semifinal sampai adu penalti) */
+if(!LIVE&&SIM_JUMAT){let d=MOCK.getData();d.laga.filter(l=>l.tahap.startsWith('Liga')).forEach(l=>MOCK.setStatus(l.id,'Selesai'));D=MOCK.getData();
+  const sf1=D.laga.find(l=>l.tahap==='Semifinal 1'),sf2=D.laga.find(l=>l.tahap==='Semifinal 2');const A=team(sf1.t1).kode,B=team(sf1.t2).kode,C=team(sf2.t1).kode;
+  const nm=k=>{const P=D.pemain.filter(p=>p.tim===k);return P[Math.floor(Math.random()*P.length)].nama};
+  MOCK.addEvent(sf1.id,1,3,'Gol',A,nm(A));MOCK.addEvent(sf1.id,2,9,'Gol',B,nm(B));MOCK.setStatus(sf1.id,'Penalti');MOCK.addEvent(sf2.id,1,2,'Gol',C,nm(C));MOCK.setStatus(sf2.id,'Babak 2');
+  const kicks=[[A,1],[B,1],[A,0],[B,1],[A,1],[B,0],[A,1],[B,1],[A,1],[B,0]];let ki=0;
+  setInterval(()=>{const l=MOCK.getData().laga.find(x=>x.id===sf1.id);if(l.status!=='Penalti')return;if(ki<kicks.length){const [t,ok]=kicks[ki++];MOCK.addEvent(sf1.id,3,10,ok?'Penalti Masuk':'Penalti Gagal',t,nm(t));}else MOCK.setStatus(sf1.id,'Selesai');},7000);
+  setTimeout(()=>MOCK.setStatus(sf2.id,'Selesai'),95000);}
+if(!LIVE&&!API&&MODE!=='op'&&!SIM_JUMAT)setInterval(()=>{const d=MOCK.getData();const L=d.laga.filter(l=>l.status==='Babak 1'||l.status==='Babak 2');if(!L.length)return;const l=L[Math.floor(Math.random()*L.length)];const k=Math.random()<.5?l.t1:l.t2;const P=d.pemain.filter(p=>p.tim===k);const j=Math.random()<.75?'Gol':'Kuning';MOCK.addEvent(l.id,l.status==='Babak 1'?1:2,Math.min(10,Math.ceil((Date.now()-l.mulai)/60000)+(l.status==='Babak 2'?5:0)),j,k,P[Math.floor(Math.random()*P.length)].nama);},20000);setInterval(tickClock,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script></body></html>
