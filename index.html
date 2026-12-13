@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><base target="_top">
 <title>Kuttab TV · Futsal Live</title>
+<meta name="description" content="Skor langsung futsal Pekan Ukhuwah Santri Kuttab Ummul Quro Indonesia: jadwal, klasemen, dan bagan.">
+<meta name="theme-color" content="#6b1b25">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kuttab TV · Futsal Live">
+<meta property="og:description" content="Skor langsung, jadwal, klasemen, dan bagan futsal Pekan Ukhuwah Santri. 17 - 18 Desember 2026.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -149,9 +162,9 @@ body.tv .champ{padding:.8vw}body.tv .champ svg{width:3.6vw;height:4.2vw;margin:.
 /* ticker */
 .tick{position:fixed;left:0;right:0;bottom:0;z-index:5;height:44px;background:var(--gl);color:var(--md);display:flex;align-items:center;overflow:hidden;border-top:3px solid var(--g)}
 .tick b{flex:none;background:var(--md);color:var(--gl);height:100%;display:flex;align-items:center;padding:0 16px;font-family:Oswald,sans-serif;letter-spacing:1px;position:relative;z-index:1}
-.tick div{white-space:nowrap;font-weight:700;font-size:15px;animation:mq 70s linear infinite;padding-left:100%}
+.tick div{white-space:nowrap;font-weight:700;font-size:15px;animation:mq 40s linear infinite;padding-left:24px}
 .tick div span{margin-right:60px}
-@keyframes mq{to{transform:translateX(-100%)}}
+@keyframes mq{to{transform:translateX(-50%)}}
 /* TV */
 body.tv{overflow:hidden;height:100vh;padding:0}
 body.tv .wrap{max-width:none;padding:0 1.6vw}
@@ -309,7 +322,8 @@ function ticker(){const done=D.laga.filter(l=>l.status==='Selesai').slice(-6).ma
   const nx=D.laga.filter(l=>l.status==='Belum').slice(0,4).map(l=>`${l.jam||l.hari} ${l.stadion}: ${team(l.t1).nama} vs ${team(l.t2).nama}`);
   const tp=top().map(([k,n])=>`${k.split('|')[1]} (${team(k.split('|')[0]).nama}) ${n} gol`);
   const parts=[...(done.length?['HASIL: '+done.join(' · ')]:[]),...(nx.length?['BERIKUTNYA: '+nx.join(' · ')]:[]),...(tp.length?['TOP SKOR: '+tp.join(' · ')]:[]),'Jaga sportivitas, salaman sebelum dan sesudah laga','Kuttab Ummul Quro Indonesia · SAKUQI #1dekadesakuqi'];
-  const t=parts.map(x=>`<span>${esc(x)}</span>`).join('');$('#tickt').innerHTML=t+t;}
+  const t=parts.map(x=>`<span>${esc(x)}</span>`).join('');const el=$('#tickt');if(el.dataset.t===t)return;el.dataset.t=t;el.innerHTML=t+t;
+  requestAnimationFrame(()=>{const half=el.scrollWidth/2;const sp=innerWidth/9;el.style.animationDuration=Math.max(12,half/sp)+'s';});}
 function render(force){
   const sig=JSON.stringify([D.laga,D.ev,D.tim,D.pemain,tab]);if(!force&&sig===sigs){tickClock();return;}sigs=sig;
   if(MODE==='op'){op();tickClock();return;}
