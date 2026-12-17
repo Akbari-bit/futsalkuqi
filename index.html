@@ -81,6 +81,10 @@ button{font-family:inherit;cursor:pointer}
 .mt .s{text-align:center;font-family:Oswald,sans-serif;font-size:19px;font-weight:700;background:#f6ead3;border-radius:8px;padding:3px 0;color:var(--m)}
 .mt .s.lv{background:#d32f2f;color:#fff}
 .mt .s small{display:block;font-size:10px;font-family:'Plus Jakarta Sans';font-weight:700}
+.mtw{cursor:pointer;border-radius:10px}.mtw:hover{background:#fbf4e6}.mtw.open{background:#fbf4e6}.mtw .mt{position:relative}
+.mtw .hint{grid-column:1/-1;text-align:center;font-size:11px;color:var(--mut);margin-top:-4px}
+.md{padding:4px 10px 12px;border-bottom:1px solid #efe2cc}.md .r{display:grid;grid-template-columns:40px 22px minmax(0,1fr);align-items:center;gap:8px;padding:5px 0;font-size:14px}.md .r.b2{grid-template-columns:minmax(0,1fr) 22px 40px;text-align:right}.md .r .mn{font-family:Oswald,sans-serif;font-weight:700;color:var(--m)}.md .r small{display:block;color:var(--mut);font-size:11px}.md .em{color:var(--mut);font-size:13px;padding:6px 0;text-align:center}.md .kart{display:inline-block}
+.boards.one{grid-template-columns:1fr!important}
 .tag{display:inline-block;font-size:11px;font-weight:800;color:var(--m);background:#fbf1cf;border-radius:6px;padding:2px 8px;margin:10px 4px 2px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:11px;letter-spacing:1px;color:var(--mut);text-align:center;padding:6px 4px;border-bottom:2px solid #efe2cc}
@@ -239,10 +243,10 @@ let D=null,off=0,tab='live',seen=null,sigs='',pin='',opSt=localStorage.getItem('
 const LIVE=typeof google!=='undefined'&&google.script;
 /* ---------- data contoh untuk demo ---------- */
 const MOCK=(()=>{
-  const NM=['Khalid','Hamzah',"Sa'ad",'Zubair','Al-Fatih',"Mush'ab",'Thariq','Ubaidah'];
-  const CO=['Ust. Risqi','Ust. Ebnal','Ust. Intizom','Ust. Ariqoh','Ust. Yedi','Ust. Amir','Ust. Made','Ust. Iqbal'];
+  const NM=['Cilok (Cepat Lincah Kompak) FC','Bakso (Barisan Kokoh Solid) FC','Cimol (Cepat Menggiring Bola) FC','Seblak (Semangat Bela Kawan) FC','Pentol (Pencetak Gol) FC','Batagor (Barisan Tangguh Gocek Rapi) FC','Somay (Solid Mantap Yakin) FC','Gehu (Gesit Hebat Unggul) FC'];
+  const CO=['Coach Amiro','Coach Rizz Q','Coach Day One','Coach Herinho','Coach Nant Yuds','Coach Ebnaldo','Coach Intizomio','Coach Piano'];
   const P=['Ahmad','Umar','Ali','Hasan','Husain','Bilal','Zaid','Salman','Usman','Yusuf','Ibrahim','Musa','Isa','Harun','Idris','Dawud','Sulaiman','Yahya','Zakariya','Ilyas'];
-  const tim=[],pemain=[];['A','B'].forEach((L,li)=>{for(let k=1;k<=4;k++){const i=li*4+k-1;tim.push({kode:L+k,nama:'Tim '+NM[i],liga:L,coach:CO[i]});for(let n=1;n<=10;n++)pemain.push({tim:L+k,no:String(n),nama:P[(i*3+n)%20]+' '+String.fromCharCode(64+((i+n)%26)+1),kelas:(n%2?'KA ':'KQ ')+((n%4)+1)});}});
+  const tim=[],pemain=[];['A','B'].forEach((L,li)=>{for(let k=1;k<=4;k++){const i=li*4+k-1;tim.push({kode:L+k,nama:NM[i],liga:L,coach:CO[i]});for(let n=1;n<=10;n++)pemain.push({tim:L+k,no:String(n),nama:P[(i*3+n)%20]+' '+String.fromCharCode(64+((i+n)%26)+1),kelas:(n%2?'KA ':'KQ ')+((n%4)+1)});}});
   const jam=['10.05','10.23','10.41','10.59','11.17','11.35'],pas=[[1,2],[3,4],[1,3],[2,4],[1,4],[2,3]];let laga=[],id=1;
   pas.forEach((p,i)=>{laga.push({id:id++,hari:'Kamis',tahap:'Liga A',stadion:'Stadion 1',jam:jam[i],t1:'A'+p[0],t2:'A'+p[1],status:i<2?'Selesai':i==2?'Babak 2':'Belum',mulai:0});laga.push({id:id++,hari:'Kamis',tahap:'Liga B',stadion:'Stadion 2',jam:jam[i],t1:'B'+p[0],t2:'B'+p[1],status:i<2?'Selesai':i==2?'Babak 1':'Belum',mulai:0});});
   laga.push({id:id++,hari:'Jumat',tahap:'Semifinal 1',stadion:'Stadion 1',jam:'08.00',t1:'Juara A',t2:'Runner-up B',status:'Belum',mulai:0});
@@ -256,12 +260,12 @@ const MOCK=(()=>{
   add(4,1,1,'Gol','B3',10);add(5,1,2,'Gol','A1',7);add(5,1,4,'Kuning','A3',5);add(5,2,6,'Gol','A3',1);add(6,1,2,'Gol','B1',2);
   const g=()=>({menit:5,tim,pemain,laga:JSON.parse(JSON.stringify(laga)),ev:JSON.parse(JSON.stringify(ev)),now:Date.now()});
   const L=id=>laga.find(x=>x.id===id);
-  return {getData:g,cekPin:p=>{if(p!=='1812')throw new Error('PIN operator salah');return true},
+  return {getData:g,cekPin:p=>{if(p!=='1924')throw new Error('PIN operator salah');return true},
     setStatus:(id,s)=>{const l=L(id);l.status=s;l.mulai=(s==='Babak 1'||s==='Babak 2')?Date.now():0;return g()},
     addEvent:(id,b,m,j,t,p)=>{ev.push({id:eid++,laga:id,babak:b,menit:m,jenis:j,tim:t,pemain:p});return g()},
     undo:id=>{for(let i=ev.length-1;i>=0;i--)if(ev[i].laga===id){ev.splice(i,1);break}return g()}};
 })();
-const APIMAP={getData:()=>({api:'data'}),cekPin:p=>({api:'pin',pin:p}),setStatus:(id,st,p)=>({api:'status',id,status:st,pin:p}),addEvent:(id,b,m,j,t,pm,p)=>({api:'event',id,babak:b,menit:m,jenis:j,tim:t,pemain:pm,pin:p}),undo:(id,p)=>({api:'undo',id,pin:p})};
+const APIMAP={getData:v=>({api:'data',v:v||''}),cekPin:p=>({api:'pin',pin:p}),setStatus:(id,st,p)=>({api:'status',id,status:st,pin:p}),addEvent:(id,b,m,j,t,pm,p)=>({api:'event',id,babak:b,menit:m,jenis:j,tim:t,pemain:pm,pin:p}),undo:(id,p)=>({api:'undo',id,pin:p})};
 function call(fn,...a){if(API&&!LIVE)return fetch(API+'?'+new URLSearchParams(APIMAP[fn](...a)),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
   return new Promise((ok,no)=>{if(LIVE)google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a);else{try{ok(MOCK[fn](...a))}catch(e){no(e)}}})}
 /* ---------- logika ---------- */
@@ -271,11 +275,20 @@ function crest(k){const t=team(k);if(t.ph)return `<svg viewBox="0 0 64 74"><path
   const [a,b]=PAL[tIdx(t.kode)%8];const w=t.nama.replace(/^Tim\s+/i,'');const ini=w.replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase()||'K';
   return `<svg viewBox="0 0 64 74"><path d="M32 2 60 12v24c0 18-12 29-28 36C16 65 4 54 4 36V12z" fill="${a}" stroke="${b}" stroke-width="3"/><path d="M32 8 54 16v20c0 14-9 23-22 29V8z" fill="rgba(255,255,255,.1)"/><path d="M10 22h44" stroke="${b}" stroke-width="2" opacity=".7"/><text x="32" y="52" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="28" fill="${b}">${esc(ini)}</text><path d="M24 16l2 3 3-3 3 3 3-3 3 3 2-3" fill="none" stroke="${b}" stroke-width="1.8"/></svg>`}
 const byTahap=t=>D.laga.find(l=>l.tahap===t);
+/* Jumat hanya 1 lapangan: semua laga gugur di Stadion 1, urutan SF1, SF2, Juara 3, lalu Final. Ubah ke false jika kembali 2 lapangan. */
+/* Jam Jumat: slot 16 menit (2 menit masuk + 2x5 menit main + istirahat 2 menit + 2 menit keluar). Kosongkan ('') untuk memakai jam di Sheet. */
+const SATU_LAPANGAN_JUMAT=true,KO_URUT=['Semifinal 1','Semifinal 2','Perebutan Juara 3','Final'],JAM_JUMAT=['07.45','08.01','08.17','08.33'];
+function norm(d){if(!d||!d.laga||!SATU_LAPANGAN_JUMAT)return d;const ko=d.laga.filter(l=>KO_URUT.includes(l.tahap));ko.forEach(l=>{l.stadion='Stadion 1';const j=JAM_JUMAT[KO_URUT.indexOf(l.tahap)];if(j)l.jam=j;});
+  d.laga=d.laga.filter(l=>!KO_URUT.includes(l.tahap)).concat(ko.sort((a,b)=>KO_URUT.indexOf(a.tahap)-KO_URUT.indexOf(b.tahap)));return d;}
+const stadia=()=>SATU_LAPANGAN_JUMAT&&isJumat()?['Stadion 1']:['Stadion 1','Stadion 2'];
+let openM=new Set();
+const SN={'Stadion 1':'Stadion Al-Fatih','Stadion 2':'Stadion Shalahuddin'},LN={A:'Liga Ukhuwah',B:'Liga Istiqomah'};
+const SH=n=>String(n).replace(/\s*\([^)]*\)/,''),sn=x=>SN[x]||x, tn=x=>String(x).replace(/^Liga ([AB])$/,(m,k)=>LN[k]);
 function team(k){
   let r=D.tim.find(t=>t.kode===k); if(r) return r;
   let m=k.match(/^(Juara|Runner-up) ([AB])$/); if(m){const st=stand(m[2]);const all=D.laga.filter(l=>l.tahap==='Liga '+m[2]);if(all.length&&all.every(l=>l.status==='Selesai')){const x=st[m[1]==='Juara'?0:1];if(x)return x.t;}}
   m=k.match(/^(Pemenang|Kalah) SF([12])$/); if(m){const l=byTahap('Semifinal '+m[2]);if(l&&l.status==='Selesai'){const w=winner(l);if(w)return team(m[1]==='Pemenang'?w:(w===rk(l.t1)?rk(l.t2):rk(l.t1)));}}
-  return {kode:k,nama:k,ph:true};}
+  return {kode:k,nama:k.replace(/ ([AB])$/,(m,x)=>' '+LN[x]),ph:true};}
 const rk=k=>team(k).kode;
 const evs=l=>D.ev.filter(e=>e.laga===l.id);
 function score(l){const a=rk(l.t1),b=rk(l.t2);let s=[0,0],p=[0,0];evs(l).forEach(e=>{if(e.jenis==='Gol'){if(e.tim===a)s[0]++;else if(e.tim===b)s[1]++;}if(e.jenis==='Penalti Masuk'){if(e.tim===a)p[0]++;else if(e.tim===b)p[1]++;}});return {s,p,pen:evs(l).some(e=>e.jenis.startsWith('Penalti'))};}
@@ -292,60 +305,64 @@ const BALL='<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="
 const icon=j=>j==='Gol'?BALL:j==='Kuning'?'<i class="kart y"></i>':j==='Merah'?'<i class="kart rd"></i>':j==='Penalti Masuk'?BALL:'<span style="color:#e53935;font-weight:900">×</span>';
 const jl=j=>({Gol:'Gol','Kuning':'Kartu kuning','Merah':'Kartu merah','Penalti Masuk':'Adu penalti: masuk','Penalti Gagal':'Adu penalti: gagal'}[j]||j);
 /* ---------- tampilan ---------- */
-function board(st,lg){const l=lg||featured(st);if(!l)return `<div class="sb"><div class="top"><span>${esc(st)}</span></div><div class="empty">Belum ada laga</div></div>`;
+function board(st,lg){const l=lg||featured(st);if(!l)return `<div class="sb"><div class="top"><span>${esc(sn(st))}</span></div><div class="empty">Belum ada laga</div></div>`;
   const {s,p,pen}=score(l);const c=clk(l);const a=rk(l.t1),b=rk(l.t2);const E=evs(l);
   const gs=k=>E.filter(e=>e.jenis==='Gol'&&e.tim===k).map(e=>esc(e.pemain)+" "+e.menit+"'").join(', ');
   const key=l.id;const bump=lastScore[key]&&lastScore[key]!==s.join('-');lastScore[key]=s.join('-');
-  return `<div class="sb"><div class="top"><span>${esc(st)} · ${esc(l.tahap)}</span>${running(l)?'<span class="live">LIVE</span>':`<span>${esc(l.hari)}${l.jam?' · '+esc(l.jam):''}</span>`}</div>
-  <div class="mid"><div class="tm${team(l.t1).ph?' ph':''}">${crest(l.t1)}<b>${esc(team(l.t1).nama)}</b></div>
+  return `<div class="sb"><div class="top"><span>${esc(sn(st))} · ${esc(tn(l.tahap))}</span>${running(l)?'<span class="live">LIVE</span>':`<span>${esc(l.hari)}${l.jam?' · '+esc(l.jam):''}</span>`}</div>
+  <div class="mid"><div class="tm${team(l.t1).ph?' ph':''}">${crest(l.t1)}<b>${esc(SH(team(l.t1).nama))}</b></div>
   <div class="sc"><div class="n${bump?' bump':''}">${l.status==='Belum'?'VS':s[0]+' - '+s[1]}</div>${pen&&l.status==='Selesai'?`<div class="pen">Menang adu penalti ${p[0]} - ${p[1]}</div>`:''}<div class="clock" data-clk="${l.id}">${esc(c.t)}</div><div class="ph2" data-ph="${l.id}">${esc(c.ph)}</div></div>
-  <div class="tm${team(l.t2).ph?' ph':''}">${crest(l.t2)}<b>${esc(team(l.t2).nama)}</b></div></div>
+  <div class="tm${team(l.t2).ph?' ph':''}">${crest(l.t2)}<b>${esc(SH(team(l.t2).nama))}</b></div></div>
   <div class="scorers"><div>${gs(a)}</div><div>${gs(b)}</div></div>${pen?`<div class="pdots"><div>${pd(E,a)}</div><span>PENALTI</span><div>${pd(E,b)}</div></div>`:''}
-  <div class="tl"><h4>LINIMASA</h4>${E.length?E.slice().reverse().map(e=>`<div class="ev${e.tim===b?' r':''}"><span class="mn">${e.jenis.startsWith('Penalti')?'P':e.menit+"'"}</span><span class="ic">${icon(e.jenis)}</span><div>${esc(e.pemain||'-')}<small>${jl(e.jenis)} · ${esc(team(e.tim).nama)}</small></div></div>`).join(''):'<div class="empty">Belum ada kejadian</div>'}</div></div>`;}
+  <div class="tl"><h4>LINIMASA</h4>${E.length?E.slice().reverse().map(e=>`<div class="ev${e.tim===b?' r':''}"><span class="mn">${e.jenis.startsWith('Penalti')?'P':e.menit+"'"}</span><span class="ic">${icon(e.jenis)}</span><div>${esc(e.pemain||'-')}<small>${jl(e.jenis)} · ${esc(SH(team(e.tim).nama))}</small></div></div>`).join(''):'<div class="empty">Belum ada kejadian</div>'}</div></div>`;}
 function pd(E,k){return E.filter(e=>e.tim===k&&e.jenis.startsWith('Penalti')).map(e=>`<i class="${e.jenis==='Penalti Masuk'?'in':'out'}"></i>`).join('')}
-function mrow(l){const {s,p,pen}=score(l);const lv=running(l);return `<div class="mt"><div class="tt">${esc(l.jam||'-')}<small>${esc(l.stadion.replace('Stadion','Std.'))}</small></div><div class="a">${crest(l.t1)}<span>${esc(team(l.t1).nama)}</span></div><div class="s${lv?' lv':''}">${l.status==='Belum'?'vs':s[0]+'-'+s[1]}<small>${lv?'LIVE':l.status==='Selesai'?(pen?'pen '+p[0]+'-'+p[1]:'FT'):''}</small></div><div class="b">${crest(l.t2)}<span>${esc(team(l.t2).nama)}</span></div></div>`;}
-function jadwal(){let h='<div class="sec"><h2>Jadwal & Hasil</h2>';const tah=[...new Set(D.laga.map(l=>l.hari+'|'+l.tahap.replace(/ \d$/,'')))];
+function mrow(l){const {s,p,pen}=score(l);const lv=running(l);return `<div class="mt"><div class="tt">${esc(l.jam||'-')}<small>${esc(sn(l.stadion).replace('Stadion','Std.'))}</small></div><div class="a">${crest(l.t1)}<span>${esc(SH(team(l.t1).nama))}</span></div><div class="s${lv?' lv':''}">${l.status==='Belum'?'vs':s[0]+'-'+s[1]}<small>${lv?'LIVE':l.status==='Selesai'?(pen?'pen '+p[0]+'-'+p[1]:'FT'):''}</small></div><div class="b">${crest(l.t2)}<span>${esc(SH(team(l.t2).nama))}</span></div></div>`;}
+function mwrap(l){const o=openM.has(l.id);let det='';if(o){const E=evs(l).slice().sort((x,y)=>(x.babak-y.babak)||(x.menit-y.menit)||(x.id-y.id));const b=rk(l.t2);
+  det=`<div class="md">${l.status==='Belum'?'<div class="em">Laga belum dimulai</div>':E.length?E.map(e=>{const r=e.tim===b;const mn=e.jenis.startsWith('Penalti')?'Pen':e.menit+"'";const tx=`<div><b>${esc(e.pemain||'Tanpa nama')}</b><small>${jl(e.jenis)} · ${esc(SH(team(e.tim).nama))}${e.jenis.startsWith('Penalti')?'':' · Babak '+e.babak}</small></div>`;
+    return r?`<div class="r b2">${tx}<span>${icon(e.jenis)}</span><span class="mn">${mn}</span></div>`:`<div class="r"><span class="mn">${mn}</span><span>${icon(e.jenis)}</span>${tx}</div>`}).join(''):'<div class="em">Belum ada kejadian (gol atau kartu)</div>'}</div>`;}
+  return `<div class="mtw${o?' open':''}" data-m="${l.id}">${mrow(l)}${det}</div>`;}
+function jadwal(){let h='<div class="sec"><h2>Jadwal & Hasil</h2><p style="font-size:12px;color:var(--mut);margin:-4px 0 6px">Ketuk laga untuk melihat pencetak gol dan kartu.</p>';const tah=[...new Set(D.laga.map(l=>l.hari+'|'+l.tahap.replace(/ \d$/,'')))];
   ['Kamis','Jumat'].forEach(hr=>{const L=D.laga.filter(l=>l.hari===hr);if(!L.length)return;h+=`<h3>${hr.toUpperCase()}${hr==='Kamis'?' · BABAK LIGA':' · BABAK GUGUR'}</h3>`;
-    let last='';L.forEach(l=>{const tg=l.tahap.startsWith('Liga')?'':l.tahap;if(tg&&tg!==last){h+=`<span class="tag">${esc(tg)}</span>`;last=tg;}h+=mrow(l);});});
+    let last='';L.forEach(l=>{const tg=l.tahap.startsWith('Liga')?'':l.tahap;if(tg&&tg!==last){h+=`<span class="tag">${esc(tg)}</span>`;last=tg;}h+=mwrap(l);});});
   return h+'</div>';}
-function klas(L,mini){const st=stand(L);return `<div class="sec"><h2>Klasemen Liga ${L}</h2><table><tr><th style="text-align:left">TIM</th><th>M</th>${mini?'':'<th>MN</th><th>S</th><th>K</th>'}<th>GM</th><th>GK</th><th>SG</th><th>POIN</th></tr>${st.map((x,i)=>`<tr class="${i<2?'q':''}"><td class="tn"><div>${crest(x.t.kode)}<span>${esc(x.t.nama)}</span></div></td><td>${x.M}</td>${mini?'':`<td>${x.m}</td><td>${x.s}</td><td>${x.k}</td>`}<td>${x.gm}</td><td>${x.gk}</td><td>${x.gm-x.gk}</td><td class="pt">${x.p}</td></tr>`).join('')}</table>${mini?'':'<p style="font-size:12px;color:var(--mut);margin-top:8px">Juara dan runner-up liga (baris berwarna) lolos ke semifinal Jumat.</p>'}</div>`;}
+function klas(L,mini){const st=stand(L);return `<div class="sec"><h2>Klasemen ${LN[L]}</h2><table><tr><th style="text-align:left">TIM</th><th>M</th>${mini?'':'<th>MN</th><th>S</th><th>K</th>'}<th>GM</th><th>GK</th><th>SG</th><th>POIN</th></tr>${st.map((x,i)=>`<tr class="${i<2?'q':''}"><td class="tn"><div>${crest(x.t.kode)}<span>${esc(x.t.nama)}</span></div></td><td>${x.M}</td>${mini?'':`<td>${x.m}</td><td>${x.s}</td><td>${x.k}</td>`}<td>${x.gm}</td><td>${x.gk}</td><td>${x.gm-x.gk}</td><td class="pt">${x.p}</td></tr>`).join('')}</table>${mini?'':'<p style="font-size:12px;color:var(--mut);margin-top:8px">Juara dan runner-up liga (baris berwarna) lolos ke semifinal Jumat.</p>'}</div>`;}
 function bm(l){if(!l)return '';const {s,p,pen}=score(l);const done=l.status==='Selesai';const w=done?winner(l):null;const lv=running(l);
   const row=(k,i)=>{const t=team(k);const cls=t.ph?'ph':(w?(t.kode===w?'w':'l'):'');return `<div class="bro ${cls}">${crest(k)}<span>${esc(t.nama)}</span>${l.status==='Belum'?'':`<b>${s[i]}${pen?`<small>(${p[i]})</small>`:''}</b>`}</div>`};
-  return `<div class="bm"><div class="bh"><span>${esc(l.tahap.toUpperCase())}</span><span class="${lv?'lvb':''}">${lv?'LIVE':done?'SELESAI':esc((l.jam||'')+' '+l.stadion.replace('Stadion','Std.'))}</span></div>${row(l.t1,0)}${row(l.t2,1)}</div>`;}
+  return `<div class="bm"><div class="bh"><span>${esc(tn(l.tahap).toUpperCase())}</span><span class="${lv?'lvb':''}">${lv?'LIVE':done?'SELESAI':esc((l.jam||'')+' '+sn(l.stadion).replace('Stadion','Std.'))}</span></div>${row(l.t1,0)}${row(l.t2,1)}</div>`;}
 function bagan(){const f=byTahap('Final'),j3=byTahap('Perebutan Juara 3');const w=f&&f.status==='Selesai'?winner(f):null;const w3=j3&&j3.status==='Selesai'?winner(j3):null;
-  return `<div class="sec"><h2>Bagan Babak Gugur</h2><div class="bgn"><div class="bcol">${bm(byTahap('Semifinal 1'))}${bm(byTahap('Semifinal 2'))}</div><div class="bcol">${bm(f)}${bm(j3)}</div><div class="bcol">${w?`<div class="champ"><small>JUARA 1</small>${crest(w)}<b>${esc(team(w).nama)}</b><p>Barakallahu fiikum</p></div>`:`<div class="champ"><small>JUARA 1</small>${crest('?')}<b>Menunggu final</b></div>`}${w3?`<div class="bm"><div class="bh"><span>JUARA 3</span></div><div class="bro w">${crest(w3)}<span>${esc(team(w3).nama)}</span></div></div>`:''}</div></div></div>`;}
+  return `<div class="sec"><h2>Bagan Babak Gugur</h2><div class="bgn"><div class="bcol">${bm(byTahap('Semifinal 1'))}${bm(byTahap('Semifinal 2'))}</div><div class="bcol">${bm(f)}${bm(j3)}</div><div class="bcol">${w?`<div class="champ"><small>JUARA 1</small>${crest(w)}<b>${esc(SH(team(w).nama))}</b><p>Barakallahu fiikum</p></div>`:`<div class="champ"><small>JUARA 1</small>${crest('?')}<b>Menunggu final</b></div>`}${w3?`<div class="bm"><div class="bh"><span>JUARA 3</span></div><div class="bro w">${crest(w3)}<span>${esc(SH(team(w3).nama))}</span></div></div>`:''}</div></div></div>`;}
 const isJumat=()=>{const L=D.laga.filter(l=>l.tahap.startsWith('Liga'));return L.length&&L.every(l=>l.status==='Selesai')};
 function tims(){const gol={};D.ev.filter(e=>e.jenis==='Gol').forEach(e=>{gol[e.tim+'|'+e.pemain]=(gol[e.tim+'|'+e.pemain]||0)+1});
-  return '<div class="sec"><h2>Tim & Pemain</h2><div class="tgrid">'+D.tim.map(t=>`<div class="tcard" style="--c:${PAL[tIdx(t.kode)%8][0]}"><div class="th">${crest(t.kode)}<div><b>${esc(t.nama)}</b><span class="co">Liga ${esc(t.liga)} · Coach ${esc(t.coach||'-')}</span></div></div><ol>${D.pemain.filter(p=>p.tim===t.kode).map(p=>{const g=gol[t.kode+'|'+p.nama];return `<li><i>${esc(p.no)}</i><span>${esc(p.nama)} <small>${esc(p.kelas)}</small></span>${g?`<em>${g} gol</em>`:''}</li>`}).join('')}</ol></div>`).join('')+'</div></div>';}
-function top(){const m={};D.ev.filter(e=>e.jenis==='Gol').forEach(e=>{const k=e.tim+'|'+e.pemain;m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5);}
-function ticker(){const done=D.laga.filter(l=>l.status==='Selesai').slice(-6).map(l=>{const {s}=score(l);return `${team(l.t1).nama} ${s[0]}-${s[1]} ${team(l.t2).nama}`});
-  const nx=D.laga.filter(l=>l.status==='Belum').slice(0,4).map(l=>`${l.jam||l.hari} ${l.stadion}: ${team(l.t1).nama} vs ${team(l.t2).nama}`);
-  const tp=top().map(([k,n])=>`${k.split('|')[1]} (${team(k.split('|')[0]).nama}) ${n} gol`);
-  const parts=[...(done.length?['HASIL: '+done.join(' · ')]:[]),...(nx.length?['BERIKUTNYA: '+nx.join(' · ')]:[]),...(tp.length?['TOP SKOR: '+tp.join(' · ')]:[]),'Jaga sportivitas, salaman sebelum dan sesudah laga','Kuttab Ummul Quro Indonesia · SAKUQI #1dekadesakuqi'];
+  return '<div class="sec"><h2>Tim & Pemain</h2><div class="tgrid">'+D.tim.map(t=>`<div class="tcard" style="--c:${PAL[tIdx(t.kode)%8][0]}"><div class="th">${crest(t.kode)}<div><b>${esc(t.nama)}</b><span class="co">${esc(LN[t.liga]||'Liga '+t.liga)} · ${esc(/^coach/i.test(t.coach||'')?t.coach:'Coach '+(t.coach||'-'))}</span></div></div><ol>${D.pemain.filter(p=>p.tim===t.kode).map(p=>{const g=gol[t.kode+'|'+p.nama];return `<li><i>${esc(p.no)}</i><span>${esc(p.nama)} <small>${esc(p.kelas)}</small></span>${g?`<em>${g} gol</em>`:''}</li>`}).join('')}</ol></div>`).join('')+'</div></div>';}
+function top(){const m={};D.ev.filter(e=>e.jenis==='Gol').forEach(e=>{const k=e.tim+'|'+e.pemain;m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
+function ticker(){const done=D.laga.filter(l=>l.status==='Selesai').slice(-3).map(l=>{const {s}=score(l);return `${SH(team(l.t1).nama)} ${s[0]}-${s[1]} ${SH(team(l.t2).nama)}`});
+  const nx=D.laga.filter(l=>l.status==='Belum').slice(0,2).map(l=>`${l.jam||l.hari} ${sn(l.stadion)}: ${SH(team(l.t1).nama)} vs ${SH(team(l.t2).nama)}`);
+  const tp=top().slice(0,3).map(([k,n])=>`${k.split('|')[1]} (${team(k.split('|')[0]).nama}) ${n} gol`);
+  const parts=[...(done.length?['HASIL: '+done.join(' · ')]:[]),...(nx.length?['BERIKUTNYA: '+nx.join(' · ')]:[]),...(tp.length?['TOP SKOR: '+tp.join(' · ')]:[]),'Kuttab Ummul Quro Indonesia · SAKUQI'];
   const t=parts.map(x=>`<span>${esc(x)}</span>`).join('');const el=$('#tickt');if(el.dataset.t===t)return;el.dataset.t=t;el.innerHTML=t+t;
-  requestAnimationFrame(()=>{const half=el.scrollWidth/2;const sp=innerWidth/9;el.style.animationDuration=Math.max(12,half/sp)+'s';});}
+  requestAnimationFrame(()=>{const half=el.scrollWidth/2;const sp=innerWidth/5;el.style.animationDuration=Math.max(8,half/sp)+'s';});}
 function render(force){
   const sig=JSON.stringify([D.laga,D.ev,D.tim,D.pemain,tab]);if(!force&&sig===sigs){tickClock();return;}sigs=sig;
   if(MODE==='op'){op();tickClock();return;}
-  $('#boards').innerHTML=(tab==='live'||MODE==='tv')?board('Stadion 1')+board('Stadion 2'):'';
+  const SS=stadia();$('#boards').classList.toggle('one',SS.length===1);$('#boards').innerHTML=(tab==='live'||MODE==='tv')?SS.map(x=>board(x)).join(''):'';
   if(MODE==='tv'){const j=isJumat();$('#tvbot').classList.toggle('bagan',!!j);$('#tvbot').innerHTML=j?bagan():klas('A',true)+klas('B',true);}
-  else $('#view').innerHTML=tab==='live'?(top().length?`<div class="sec"><h2>Top Skor</h2>${top().map(([k,n],i)=>`<div class="mt" style="grid-template-columns:30px 30px minmax(0,1fr) 60px"><b style="color:var(--g);font-family:Oswald">${i+1}</b>${crest(k.split('|')[0])}<span style="font-weight:700">${esc(k.split('|')[1])} <small style="color:var(--mut)">${esc(team(k.split('|')[0]).nama)}</small></span><div class="s">${n}</div></div>`).join('')}</div>`:'')+jadwal()
+  else $('#view').innerHTML=tab==='live'?(top().length?`<div class="sec"><h2>Top Skor</h2>${top().map(([k,n],i)=>`<div class="mt" style="grid-template-columns:30px 30px minmax(0,1fr) 60px"><b style="color:var(--g);font-family:Oswald">${i+1}</b>${crest(k.split('|')[0])}<span style="font-weight:700">${esc(k.split('|')[1]||'Tanpa nama')} <small style="color:var(--mut)">${esc(team(k.split('|')[0]).nama)}</small></span><div class="s">${n}</div></div>`).join('')}</div>`:'<div class="sec"><h2>Top Skor</h2><p style="color:var(--mut)">Belum ada gol.</p></div>')
     :tab==='jadwal'?jadwal():tab==='klasemen'?klas('A')+klas('B'):tab==='bagan'?bagan():tims();
   ticker();tickClock();}
 function tickClock(){if(!D)return;document.querySelectorAll('[data-clk]').forEach(e=>{const l=D.laga.find(x=>x.id==e.dataset.clk);if(l){const c=clk(l);e.textContent=c.t;const p=document.querySelector(`[data-ph="${l.id}"]`);if(p)p.textContent=c.ph;}});
   const d=new Date();$('#hclk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 /* ---------- gol & kartu ---------- */
 function celebrate(e){const l=D.laga.find(x=>x.id===e.laga);if(!l)return;const {s}=score(l);
-  if(e.jenis==='Gol'){const g=$('#gol');g.innerHTML=`<div class="in"><div class="stb">${esc(l.stadion.toUpperCase())} · ${esc(l.tahap.toUpperCase())}</div><div class="big">GOOOL!</div>${crest(e.tim)}<div class="who">${esc(e.pemain||'')}</div><div class="tmn">${esc(team(e.tim).nama)} · menit ${e.menit}</div><div class="ss">${esc(team(l.t1).nama)} ${s[0]} - ${s[1]} ${esc(team(l.t2).nama)}</div></div>`;
+  if(e.jenis==='Gol'){const g=$('#gol');g.innerHTML=`<div class="in"><div class="stb">${esc(sn(l.stadion).toUpperCase())} · ${esc(tn(l.tahap).toUpperCase())}</div><div class="big">GOOOL!</div>${crest(e.tim)}<div class="who">${esc(e.pemain||'')}</div><div class="tmn">${esc(SH(team(e.tim).nama))} · menit ${e.menit}</div><div class="ss">${esc(SH(team(l.t1).nama))} ${s[0]} - ${s[1]} ${esc(SH(team(l.t2).nama))}</div></div>`;
     g.classList.remove('on');void g.offsetWidth;g.classList.add('on');const C=['#e9c77b','#fff','#c4505e','#c49a55','#ffd23f'];for(let k=0;k<60;k++){const c=document.createElement('i');c.className='cf';const a=Math.random()*Math.PI*2,d=20+Math.random()*45;c.style.cssText=`background:${C[k%5]};--x:${Math.cos(a)*d}vw;--y:${Math.sin(a)*d}vh;--r:${Math.random()*900-450}deg`;document.body.appendChild(c);setTimeout(()=>c.remove(),2500);}
     setTimeout(()=>g.classList.remove('on'),5300);SFX.vo('gol');}
-  else if(e.jenis==='Penalti Masuk'||e.jenis==='Penalti Gagal'){const ok=e.jenis==='Penalti Masuk';const {p}=score(l);flash((ok?'MASUK!':'GAGAL'),`${esc(l.stadion)} · ${esc(e.pemain||'')} · ${esc(team(e.tim).nama)}<br>Adu penalti ${p[0]} - ${p[1]}`);SFX.vo(ok?'penaltiMasuk':'penaltiGagal');}
-  else if(e.jenis==='Kuning'||e.jenis==='Merah'){SFX.vo(e.jenis==='Kuning'?'kuning':'merah');const t=$('#toast');t.innerHTML=`${icon(e.jenis)}<span><b class="tst">${esc(l.stadion)}</b> ${jl(e.jenis)} · ${esc(e.pemain)} (${esc(team(e.tim).nama)}) ${e.menit}'</span>`;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500);}}
+  else if(e.jenis==='Penalti Masuk'||e.jenis==='Penalti Gagal'){const ok=e.jenis==='Penalti Masuk';const {p}=score(l);flash((ok?'MASUK!':'GAGAL'),`${esc(sn(l.stadion))} · ${esc(e.pemain||'')} · ${esc(SH(team(e.tim).nama))}<br>Adu penalti ${p[0]} - ${p[1]}`);SFX.vo(ok?'penaltiMasuk':'penaltiGagal');}
+  else if(e.jenis==='Kuning'||e.jenis==='Merah'){SFX.vo(e.jenis==='Kuning'?'kuning':'merah');const t=$('#toast');t.innerHTML=`${icon(e.jenis)}<span><b class="tst">${esc(sn(l.stadion))}</b> ${jl(e.jenis)} · ${esc(e.pemain)} (${esc(SH(team(e.tim).nama))}) ${e.menit}'</span>`;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500);}}
 let prevSt=null;
 function flash(t,sub){const w=$('#whs');w.innerHTML=t+(sub?`<small>${sub}</small>`:'');w.classList.remove('on');void w.offsetWidth;w.classList.add('on');setTimeout(()=>w.classList.remove('on'),3100);}
-function detectSt(){const cur={};D.laga.forEach(l=>cur[l.id]=l.status);if(prevSt){D.laga.forEach(l=>{const a=prevSt[l.id],b=l.status;if(a===undefined||a===b)return;const nm=`${esc(team(l.t1).nama)} vs ${esc(team(l.t2).nama)} · ${esc(l.stadion)}`;
+function detectSt(){const cur={};D.laga.forEach(l=>cur[l.id]=l.status);if(prevSt){D.laga.forEach(l=>{const a=prevSt[l.id],b=l.status;if(a===undefined||a===b)return;const nm=`${esc(SH(team(l.t1).nama))} vs ${esc(SH(team(l.t2).nama))} · ${esc(sn(l.stadion))}`;
   if(b==='Babak 1'){SFX.whistle(1,1.1);flash('KICK-OFF',nm);}else if(b==='Babak 2'&&a==='Jeda'){SFX.whistle(1,1.1);flash('BABAK 2',nm);}else if(b==='Jeda'){SFX.whistle(2,.6);flash('JEDA',nm);}
-  else if(b==='Penalti'){SFX.whistle(2,.6);flash('ADU PENALTI',nm);}else if(b==='Selesai'){SFX.whistle(3,.7);const {s,p,pen}=score(l);flash('FULL TIME',`${esc(team(l.t1).nama)} ${s[0]} - ${s[1]} ${esc(team(l.t2).nama)}${pen?` (pen ${p[0]}-${p[1]})`:''}`);}});}prevSt=cur;}
+  else if(b==='Penalti'){SFX.whistle(2,.6);flash('ADU PENALTI',nm);}else if(b==='Selesai'){SFX.whistle(3,.7);const {s,p,pen}=score(l);flash('FULL TIME',`${esc(SH(team(l.t1).nama))} ${s[0]} - ${s[1]} ${esc(SH(team(l.t2).nama))}${pen?` (pen ${p[0]}-${p[1]})`:''}`);}});}prevSt=cur;}
 function detect(){if(MODE==='op')return;detectSt();const ids=D.ev.map(e=>e.id);if(seen===null){seen=new Set(ids);return;}const nw=D.ev.filter(e=>!seen.has(e.id));ids.forEach(i=>seen.add(i));const g=nw.filter(e=>e.jenis==='Gol');(g.length?g.slice(-1):nw.slice(-1)).forEach(celebrate);}
 /* ---------- operator ---------- */
 function curBabak(l){return l.status==='Babak 1'?1:l.status==='Penalti'?3:2}
@@ -353,7 +370,7 @@ function curMenit(l){const M=D.menit||5;if(l.status==='Penalti')return 2*M;if(!r
 function op(){
   if(!pin){$('#boards').innerHTML='';$('#view').innerHTML=`<div class="op"><h2 style="font-family:'Playfair Display';color:var(--m)">Masuk operator</h2><input id="pi" type="password" inputmode="numeric" placeholder="PIN operator"><button class="btn b1" style="width:100%" id="pb">Masuk</button><div class="err" id="pe"></div></div>`;
     $('#pb').onclick=()=>{const p=$('#pi').value.trim();call('cekPin',p).then(()=>{pin=p;render(true)}).catch(e=>$('#pe').textContent=e.message||'PIN salah')};return;}
-  const L=D.laga.filter(l=>l.stadion===opSt);if(!opL||!L.find(l=>l.id===opL))opL=(featured(opSt)||L[0]||{}).id;const l=D.laga.find(x=>x.id===opL);
+  if(!stadia().includes(opSt))opSt='Stadion 1';const L=D.laga.filter(l=>l.stadion===opSt);if(!opL||!L.find(l=>l.id===opL))opL=(featured(opSt)||L[0]||{}).id;const l=D.laga.find(x=>x.id===opL);
   $('#boards').innerHTML=l?board(opSt,l).replace('class="tl"','class="tl" style="max-height:160px"'):'';
   if(!l){$('#view').innerHTML='<div class="op">Tidak ada laga</div>';return;}
   const {s}=score(l);const a=rk(l.t1),b=rk(l.t2);const ph=team(l.t1).ph||team(l.t2).ph;
@@ -364,10 +381,10 @@ function op(){
     'Selesai':['Buka lagi (koreksi)',hasPen?'Penalti':'Babak 2','b2']}[l.status];
   const isPen=l.status==='Penalti';
   const side=(k,nm)=>`<div class="side"><h4>${crest(k)}${esc(nm)}</h4>${isPen?`<button class="btn bg" data-ev="Penalti Masuk" data-t="${k}">Penalti masuk</button><button class="btn br" data-ev="Penalti Gagal" data-t="${k}">Penalti gagal</button>`:`<button class="btn bg" data-ev="Gol" data-t="${k}">Gol</button>`}<div class="row" style="margin-top:0"><button class="btn by" data-ev="Kuning" data-t="${k}">Kuning</button><button class="btn br" data-ev="Merah" data-t="${k}">Merah</button></div></div>`;
-  $('#view').innerHTML=`<div class="op"><div class="row" style="margin-top:0"><select id="ost">${['Stadion 1','Stadion 2'].map(x=>`<option ${x===opSt?'selected':''}>${x}</option>`).join('')}</select><select id="olg">${L.map(x=>`<option value="${x.id}" ${x.id===opL?'selected':''}>${esc((x.jam||x.hari)+' · '+team(x.t1).nama+' vs '+team(x.t2).nama)}${x.status!=='Belum'?' ('+x.status+')':''}</option>`).join('')}</select></div>
+  $('#view').innerHTML=`<div class="op"><div class="row" style="margin-top:0"><select id="ost">${stadia().map(x=>`<option value="${x}" ${x===opSt?'selected':''}>${sn(x)}</option>`).join('')}</select><select id="olg">${L.map(x=>`<option value="${x.id}" ${x.id===opL?'selected':''}>${esc((x.jam||x.hari)+' · '+SH(team(x.t1).nama)+' vs '+SH(team(x.t2).nama))}${x.status!=='Belum'?' ('+x.status+')':''}</option>`).join('')}</select></div>
   ${ph?'<p class="err">Tim laga ini belum ditentukan (menunggu hasil laga sebelumnya).</p>':''}
   <button class="btn ${nextBtn[2]}" style="width:100%;margin-top:8px" id="nx" ${ph||!nextBtn[1]?'disabled':''}>${nextBtn[0]}</button>
-  <div class="row">${side(a,team(l.t1).nama)}${side(b,team(l.t2).nama)}</div>
+  <div class="row">${side(a,SH(team(l.t1).nama))}${side(b,SH(team(l.t2).nama))}</div>
   <button class="btn b2" style="width:100%;margin-top:12px" id="ud">Batalkan kejadian terakhir</button><div class="err" id="oe"></div></div>`;
   $('#ost').onchange=e=>{opSt=e.target.value;localStorage.setItem('opst',opSt);opL=null;render(true)};
   $('#olg').onchange=e=>{opL=Number(e.target.value);render(true)};
@@ -375,10 +392,17 @@ function op(){
   $('#ud').onclick=()=>act('undo',l.id,pin);
   document.querySelectorAll('[data-ev]').forEach(x=>x.onclick=()=>{if(ph)return;picker(l,x.dataset.ev,x.dataset.t)});}
 function picker(l,j,k){const P=D.pemain.filter(p=>p.tim===k);const d=document.createElement('div');d.className='pk';
-  d.innerHTML=`<div class="bx"><h3>${jl(j)} · ${esc(team(k).nama)}</h3><p style="font-size:13px;color:var(--mut);margin-bottom:6px">${l.status==='Penalti'?'Adu penalti':'Menit '+curMenit(l)+"'"} · ketuk nama pemain penendang</p>${P.map(p=>`<button class="p" data-n="${esc(p.nama)}"><i>${esc(p.no)}</i>${esc(p.nama)}</button>`).join('')}<button class="p" data-n=""><i>?</i>Tanpa nama</button><button class="btn b2" style="width:100%;margin-top:10px;border:0;border-radius:12px;padding:14px;font-weight:800" id="pc">Batal</button></div>`;
+  d.innerHTML=`<div class="bx"><h3>${jl(j)} · ${esc(SH(team(k).nama))}</h3><p style="font-size:13px;color:var(--mut);margin-bottom:6px">${l.status==='Penalti'?'Adu penalti':'Menit '+curMenit(l)+"'"} · ketuk nama pemain penendang</p>${P.map(p=>`<button class="p" data-n="${esc(p.nama)}"><i>${esc(p.no)}</i>${esc(p.nama)}</button>`).join('')}<button class="p" data-n=""><i>?</i>Tanpa nama</button><button class="btn b2" style="width:100%;margin-top:10px;border:0;border-radius:12px;padding:14px;font-weight:800" id="pc">Batal</button></div>`;
   document.body.appendChild(d);pick=d;d.querySelector('#pc').onclick=()=>{d.remove();pick=null};
   d.querySelectorAll('button.p').forEach(b=>b.onclick=()=>{d.remove();pick=null;act('addEvent',l.id,curBabak(l),curMenit(l),j,k,b.dataset.n,pin)});}
-function act(fn,...a){const e=$('#oe');if(e)e.textContent='Menyimpan…';call(fn,...a).then(d=>{D=d;off=d.now-Date.now();render(true)}).catch(err=>{if($('#oe'))$('#oe').textContent=err.message||'Gagal, coba lagi';if(/PIN/.test(err.message||''))pin='';})}
+/* Tombol operator: layar operator langsung berubah (tanpa menunggu), lalu antrean kirim ke server satu per satu. */
+let pend=0,q=Promise.resolve();
+function optim(fn,a){if(!D)return;if(fn==='setStatus'){const l=D.laga.find(x=>x.id===a[0]);if(l){l.status=a[1];l.mulai=(a[1]==='Babak 1'||a[1]==='Babak 2')?Date.now()+off:0;}}
+  else if(fn==='addEvent')D.ev.push({id:-Date.now(),laga:a[0],babak:a[1],menit:a[2],jenis:a[3],tim:a[4],pemain:a[5]});
+  else if(fn==='undo'){for(let i=D.ev.length-1;i>=0;i--)if(D.ev[i].laga===a[0]){D.ev.splice(i,1);break}}}
+function act(fn,...a){optim(fn,a);pend++;render(true);const e=$('#oe');if(e)e.textContent='Mengirim ke layar…';
+  q=q.then(()=>call(fn,...a)).then(d=>{pend--;if(!pend){D=norm(d);ver=d.v||0;off=d.now-Date.now();render(true);}const e=$('#oe');if(e&&!pend)e.textContent='';})
+   .catch(err=>{pend--;const m=err&&err.message||'';if(/PIN/.test(m))pin='';render(true);if($('#oe'))$('#oe').textContent=(m||'Gagal')+'. Data dimuat ulang, coba ketuk lagi.';ver=0;setTimeout(load,50);});}
 /* ---------- suara ----------
    VO (rekaman suara) untuk tiap kejadian. Kosong = pakai suara bawaan (peluit dan sorak).
    Isi dengan link file audio (mp3/m4a) atau data:audio/...;base64,... */
@@ -415,12 +439,20 @@ if(MODE==='tv'){const g=document.createElement('div');g.className='sgate';g.inne
   g.onclick=()=>{SFX.enable();SFX.test();sndBtn();g.remove();document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});};}
 /* ---------- mulai ---------- */
 function tabs(){$('#tabs').innerHTML=[['live','Live'],['jadwal','Jadwal'],['klasemen','Klasemen'],['bagan','Bagan'],['tim','Tim & Pemain']].map(([k,n])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;tabs();render(true)})}
-function load(){if(pick)return;call('getData').then(d=>{D=d;off=d.now-Date.now();detect();render()}).catch(()=>{})}
+/* Pembaruan layar: TV paling sering, HP penonton lebih jarang (supaya Google tidak kewalahan).
+   Permintaan tidak pernah menumpuk, dan berhenti saat tab tidak dibuka. */
+const GAP=MODE==='tv'?1200:MODE==='op'?2500:4000;let ver=0,busy=false,tmr=0,fail=0;
+function sched(ms){clearTimeout(tmr);tmr=setTimeout(load,ms);}
+function load(){if(busy)return;if(document.hidden||pick||pend){sched(GAP);return;}busy=true;
+  call('getData',ver).then(d=>{busy=false;fail=0;off=d.now-Date.now();if(pend){sched(GAP);return;}if(d.same){tickClock();}else{D=norm(d);ver=d.v||0;detect();render();}sched(GAP+(MODE?0:Math.random()*1500));})
+  .catch(()=>{busy=false;fail++;sched(Math.min(15000,GAP*(1+fail)));})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sched(0);});
 if(MODE==='tv')document.body.classList.add('tv');
+$('#view').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(!m||MODE==='op')return;const id=Number(m.dataset.m);openM.has(id)?openM.delete(id):openM.add(id);render(true);});
 if(MODE==='op'){$('#tabs').style.display='none';$('#tick').style.display='none';$('#lv').textContent='OPERATOR';}
 else tabs();
 {let fx='';for(let k=0;k<22;k++){const z=6+Math.random()*16;fx+=`<i class="${k%3?'ci':'st'}" style="left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s;${k%4==0?'background:#fff':''}"></i>`;}$('#fx').innerHTML=fx;}
-load();setInterval(load,3000);
+load();
 /* demo: simulasi hari Jumat (semifinal sampai adu penalti) */
 if(!LIVE&&SIM_JUMAT){let d=MOCK.getData();d.laga.filter(l=>l.tahap.startsWith('Liga')).forEach(l=>MOCK.setStatus(l.id,'Selesai'));D=MOCK.getData();
   const sf1=D.laga.find(l=>l.tahap==='Semifinal 1'),sf2=D.laga.find(l=>l.tahap==='Semifinal 2');const A=team(sf1.t1).kode,B=team(sf1.t2).kode,C=team(sf2.t1).kode;
